@@ -1,7 +1,7 @@
 /* La Fournée de Soual. Bleu, farine et beurre : une miche dans sa bande de papier. */
 @font-face{font-family:"Bagel";src:url(../fonts/bagel-fat-one-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Schib";src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--bleu:#1c4a8f;--nuit:#112b55;--beurre:#ffd34d;--encre:#15233b;--gris:#4d5a70;--trait:#cfd8e6;--titre:"Bagel","Arial Rounded MT Bold",system-ui,sans-serif;--marge:clamp(20px,5vw,76px);scroll-padding-top:84px}
+:root{--bleu:#1c4a8f;--nuit:#112b55;--beurre:#ffd34d;--encre:#15233b;--gris:#4d5a70;--trait:#cfd8e6;--titre:"Bagel","Arial Rounded MT Bold",system-ui,sans-serif;--marge:clamp(20px,5vw,76px);scroll-padding-top:73px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 1.0625rem/1.55 "Schib",system-ui,sans-serif;color:var(--encre);background:#fff}
@@ -15,7 +15,7 @@ main{overflow-x:clip}
 :focus-visible{outline:3px solid var(--encre);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 [hidden]{display:none!important}
 .piege{position:absolute;left:-9999px}
-.saut{position:fixed;left:8px;top:-90px;z-index:20;background:#fff;padding:12px 18px}.saut:focus{top:8px}
+.saut{position:fixed;left:8px;top:-90px;z-index:20;background:#fff;padding:12px 18px;opacity:0}.saut:focus{top:8px;opacity:1}
 .bouton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;background:var(--beurre);color:var(--encre);font:700 1.0625rem/1.2 "Schib",sans-serif;text-decoration:none;border:0;border-radius:10px;cursor:pointer}
 .bouton:hover{background:#ffc21a}
 .lien{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration-thickness:3px;text-decoration-color:var(--beurre);text-underline-offset:5px}
@@ -182,3 +182,14 @@ dt{font-weight:700}
 .horaires strong{display:block}.v-plan .pp{fill:#fff}
 .qui .aide a{display:inline-block;padding:10px 0;margin:-10px 0}
 .horaires s{font-weight:400;color:var(--gris)}
+.partie .ticket li{grid-template-columns:1fr auto}.partie .ticket li button,.partie .ticket .lien{display:none}
+.rayon summary{list-style:none}.rayon summary::-webkit-details-marker{display:none}
+.moment a{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;min-height:48px;margin:10px 0 2px;padding:10px 16px;background:var(--beurre);color:var(--nuit);text-underline-offset:4px;text-decoration-thickness:2px}.moment b{font:400 1.3rem/1.2 var(--titre)}.moment span{font-weight:600}
+.avis li+li{margin-top:3px}
+@media (max-width:999px){.petit{font-size:60px}}
+@media (min-width:640px){.rayon summary{pointer-events:none}.moment a{display:inline-flex}}
+@media (max-width:639px){.rayon summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer}.rayon summary::after{content:"+";font:400 1.9rem/1 var(--titre);color:var(--bleu)}.rayon[open] summary::after{content:"−"}
+ .rayon{margin-top:14px}.rayon:not([open]){border-bottom:2px solid var(--bleu)}.deux:has(details:not([open])) img{display:none}.rayon h3{scroll-margin-top:52px}
+ .grille{margin-top:16px}.grille li{padding:4px 0;min-height:52px;line-height:1.35;border-bottom-width:3px}.ou{margin-top:10px}
+ .questions summary{min-height:52px;padding:6px 0}.v-plan svg{margin-bottom:10px}.accueil{padding-bottom:22px}}
+@media (min-width:1000px){.deux .rayon{align-self:start}.nuit .pour-vous{margin-inline:0;padding-inline:16px}}

@@ -63,9 +63,19 @@
   const cle = plus(ici().date, 3).slice(5, 7), mois = SAISON[+cle - 1];
   if (mois) {
     const l = $('[data-id=saison]'), [n, d, p, a] = mois;
+    $('#moment').textContent = `${n}, ${p}\u00a0€`;
     l.dataset.nom = n; l.dataset.prix = p; $('h4', l).textContent = n; $('p', l).textContent = d; $('.alg', l).textContent = `Allergènes\u00a0: ${a}`; $('b', l).textContent = `${p}\u00a0€`;
     $('.plus', l).setAttribute('aria-label', `Ajouter\u00a0: ${n}`); $('.moins', l).setAttribute('aria-label', `Retirer\u00a0: ${n}`);
   }
+
+  // --- Sur téléphone, le midi et les gâteaux sont repliés, un raccourci les déplie --------------
+  const rayons = $$('.rayon'), grand = matchMedia('(min-width:640px)');
+  const plier = () => rayons.forEach((r, i) => { r.open = grand.matches || i < 2; $('summary', r).tabIndex = grand.matches ? -1 : 0; });
+  plier(); grand.addEventListener('change', plier);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'), h = a && $(a.getAttribute('href')), r = h && h.closest('.rayon');
+    if (r) r.open = true;
+  });
 
   // --- Panier ------------------------------------------------------------------------------
   let suivi = false;
@@ -124,11 +134,10 @@
     dire();
   }
   function dire() {
-    const m = +heure.value, avant = fournees(jour.value).filter((l) => +l.dataset.m <= m).pop();
     const veille = [...panier.keys()].some((l) => +l.dataset.delai === 2) ? ' Un gâteau se commande deux jours avant.' : '';
     const tard = [...panier.keys()].sort((x, y) => y.dataset.pret - x.dataset.pret)[0];
-    const attente = tard && +tard.dataset.pret > 480 ? `${tard.dataset.nom}\u00a0: prêt à partir de ${lire(+tard.dataset.pret)}.` : '';
-    $('#chaud').textContent = !panier.size ? 'Choisissez d’abord un pain, les heures possibles s’ajustent.' : attente ? attente + veille : (avant ? `À ${lire(m)}, la dernière fournée sera celle de ${lire(+avant.dataset.m)}\u00a0: ${$('p', avant).textContent.toLowerCase()}.` : '') + veille;
+    const attente = tard ? `${tard.dataset.nom}\u00a0: disponible dès ${lire(+tard.dataset.pret)}.` : '';
+    $('#chaud').textContent = panier.size ? attente + veille : 'Choisissez d’abord un pain, les heures possibles s’ajustent.';
     bande(); garder();
   }
   jour.addEventListener('change', remplirHeures); heure.addEventListener('change', dire);
@@ -140,7 +149,7 @@
     trace.textContent = n || 'Votre prénom';
     texte.style.fontSize = '';
     const l = texte.getComputedTextLength(); if (l > 960) texte.style.fontSize = `${Math.floor(158 * 960 / l)}px`;
-    $('#quand-bande').textContent = n && jour.value ? `${enClair(jour.value)}, ${lire(+heure.value)}` : 'La Fournée de Soual';
+    $('#quand-bande').textContent = n && jour.value ? `${court(jour.value).toLowerCase()}, ${lire(+heure.value)}` : 'La Fournée de Soual';
     $('#t-quand').textContent = jour.value && panier.size ? `${enClair(jour.value)}, ${lire(+heure.value)}`.replace(/^./, (c) => c.toUpperCase()) : '';
     const miche = panier.has(articles[0]);
     $('#n-heure').textContent = miche ? lire(+heure.value) : '9\u00a0h';
@@ -194,7 +203,7 @@
     if (form.action.includes('VOTRE_ID')) { confirmer(`${recap} Démonstration\u00a0: rien n’a été envoyé. Sur le vrai site, votre commande arriverait directement au fournil.`); return; }
     const b = $('#envoyer'); b.disabled = true;
     try {
-      const d = new FormData(form); d.set('heure', lire(+heure.value));
+      const d = new FormData(form); d.set('jour', enClair(jour.value)); d.set('heure', lire(+heure.value)); d.set('total', euro(total()));
       const r = await fetch(form.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error(r.status);
       confirmer(`${recap} Un empêchement\u00a0? Appelez le ${TEL}.`);
