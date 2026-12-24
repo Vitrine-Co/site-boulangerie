@@ -63,6 +63,7 @@
     <li data-m="990" data-semaine><time datetime="16:30">16 h 30</time><p>Baguettes, chocolatines du goûter</p></li>
     <li data-m="1080" data-semaine><time datetime="18:00">18 h</time><p>Dernières baguettes</p></li>
     </ol>
+    <p class="ou"><span id="auj">Ouvert dès 6 h 30, fermé le mercredi</span> <a href="#venir">14 avenue de Castres, Soual</a></p>
   </section>
 
   <section class="prix" id="prix" aria-labelledby="t-prix">
@@ -112,6 +113,7 @@
         <li data-id="citron" data-nom="Tarte au citron meringuée" data-prix="19" data-delai="2" data-pret="600"><div><h4>Tarte au citron meringuée</h4><p>La meringue est brûlée le matin même.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>19 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Tarte au citron meringuée" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Tarte au citron meringuée">Ajouter</button></div></li>
         <li data-id="croustade" data-nom="Croustade aux pommes" data-prix="17" data-delai="2" data-pret="600"><div><h4>Croustade aux pommes</h4><p>Pâte étirée à la main, armagnac.</p><p class="alg">Allergènes : gluten, lait, sulfites</p></div><b>17 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Croustade aux pommes" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Croustade aux pommes">Ajouter</button></div></li>
         <li data-id="saison" data-nom="Fondant au chocolat" data-prix="18" data-delai="2" data-pret="600"><div><h4>Fondant au chocolat</h4><p>Chocolat noir, peu de farine.</p><p class="alg">Allergènes : gluten, lait, œuf, soja</p></div><b>18 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Fondant au chocolat" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Fondant au chocolat">Ajouter</button></div></li>
+        <li class="formule"><div><h4>Gâteau d’anniversaire</h4><p>Jusqu’à trente parts, avec un prénom. Appelez une semaine avant.</p></div><b>3,20 €</b><span>la part</span></li>
       </ul>
     </div>
     <img src="img/tarte.webp" width="900" height="794" loading="lazy" alt="Tarte au citron meringuée, une part déjà coupée">
@@ -122,6 +124,7 @@
     <form id="form" action="https://formspree.io/f/VOTRE_ID" method="POST" novalidate>
       <div class="ticket">
         <h2 id="t-com">Votre commande</h2>
+        <p class="alerte" id="vide" role="alert"></p>
         <p id="t-quand"></p>
         <div id="panier" aria-live="polite"><p>Pour commander sans la liste, appelez le 05 36 49 22 71.</p></div>
         <a class="lien" href="#prix">Ajouter autre chose</a>
@@ -146,20 +149,23 @@
     <h2 id="t-venir">Avenue de Castres, à Soual</h2>
     <div class="v-horaires"><p class="grand" id="etat-long">Fermé le mercredi</p>
       <dl class="horaires"><div data-jour="1"><dt>Lundi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="2"><dt>Mardi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="3"><dt>Mercredi</dt><dd>fermé</dd></div><div data-jour="4"><dt>Jeudi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="5"><dt>Vendredi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="6"><dt>Samedi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="0"><dt>Dimanche</dt><dd>7 h à 13 h</dd></div></dl>
-      <div class="avis"><h3>C’est promis</h3><ul><li>Vous payez en venant, pas avant.</li><li>Votre pain est gardé jusqu’à la fermeture.</li><li>S’il manque quelque chose, on vous appelle la veille.</li></ul><p class="aide">Les avis Google des clients viendraient ici. Nous n’en avons inventé aucun.</p></div></div>
+      <div class="avis"><h3>C’est promis</h3><ul><li>Vous payez en venant, pas avant.</li><li>Votre pain est gardé jusqu’à la fermeture.</li><li>S’il manque quelque chose, on vous appelle la veille.</li></ul><p class="aide">Site de démonstration : aucun avis client n’a été inventé.</p></div></div>
     <div class="v-plan">
-      <svg viewBox="0 0 640 400" role="img" aria-label="Plan : la boulangerie est avenue de Castres, près de l’église, parking en face">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Plan simplifié : la boulangerie est avenue de Castres, à deux minutes de la place des Arcades, parking en face">
         <rect width="640" height="400" fill="#dbe7f7"/>
-        <path d="M-10 90C120 60 180 130 330 110S560 40 660 70" fill="none" stroke="#8fb4e3" stroke-width="16"/><text x="520" y="42" class="eau">le Sor</text>
-        <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-10 330C160 300 420 250 660 190" stroke-width="38"/><path d="M210 -10C200 120 215 220 250 410M440 60C450 160 470 250 520 410" stroke-width="20"/></g>
-        <path id="av" d="M30 330C190 303 400 262 640 202" fill="none"/><text class="rue"><textPath href="#av" startOffset="4%">avenue de Castres</textPath></text>
-        <g fill="#b9cfec"><path d="M40 170h100v70H40zM60 360h110v50H60zM290 150h90v60h-90zM540 260h80v60h-80zM300 330h90v50h-90z"/></g>
-        <g fill="#1c4a8f"><path d="M250 178l18-34 18 34v36h-36z"/><text x="150" y="165">l’église</text><rect x="478" y="146" width="38" height="38" rx="5"/><text x="524" y="171">parking</text></g><text x="497" y="173" fill="#fff" text-anchor="middle" class="pp">P</text>
-        <circle cx="405" cy="258" r="25" fill="#ffd34d" stroke="#1c4a8f" stroke-width="6"/><text x="405" y="318" text-anchor="middle" class="nous">La Fournée</text>
+        <path d="M-10 352C110 300 190 380 320 345S520 300 660 352" fill="none" stroke="#8fb4e3" stroke-width="22"/><text x="560" y="372" class="eau">le Sor</text>
+        <g fill="#b9cfec"><path d="M28 92l96-8 5 58-98 9zM150 82l70-5 3 56-69 6zM34 218l80-8 5 56-82 7zM330 62l74-9 9 58-76 10zM428 48l66-9 11 57-69 11zM330 236l66-11 9 52-68 11zM532 190l76-16 11 55-77 16zM528 34l80-12 10 48-81 13z"/></g>
+        <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-10 186L240 164" stroke-width="30"/><path d="M240 164L660 88" stroke-width="38"/><path d="M262 -10L252 164 272 410M470 124L500 240 484 320" stroke-width="20"/></g>
+        <path d="M216 178h92v72h-92z" fill="#fff"/><path d="M224 240v-26a8 8 0 0 1 16 0v26M244 240v-26a8 8 0 0 1 16 0v26M264 240v-26a8 8 0 0 1 16 0v26M284 240v-26a8 8 0 0 1 16 0v26" fill="#1c4a8f"/>
+        <text x="262" y="276" text-anchor="middle">place des Arcades</text>
+        <path id="gr" d="M14 191L230 172" fill="none"/><text class="rue"><textPath href="#gr" startOffset="6%">Grand Rue</textPath></text>
+        <path id="av" d="M430 136L650 96" fill="none"/><text class="rue"><textPath href="#av" startOffset="2%">avenue de Castres</textPath></text>
+        <rect x="400" y="176" width="36" height="36" rx="5" fill="#1c4a8f"/><text x="418" y="202" text-anchor="middle" class="pp">P</text>
+        <circle cx="376" cy="118" r="25" fill="#ffd34d" stroke="#1c4a8f" stroke-width="6"/><text x="376" y="80" text-anchor="middle" class="nous">La Fournée</text>
       </svg>
       <p><strong>14 avenue de Castres, 81580 Soual.</strong> Parking en face, vingt minutes gratuites. Entrée de plain-pied, porte de 90 cm. À pied, la place des Arcades est à deux minutes. En voiture, Castres est à dix minutes.</p>
       <p class="liens"><a class="lien" href="tel:+33536492271">05 36 49 22 71</a><a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=14%20Avenue%20de%20Castres%2C%2081580%20Soual">Itinéraire</a></p>
-      <p class="aide">Plan simplifié : l’adresse exacte est fictive.</p></div>
+      </div>
   </section>
 
   <!-- La nuit de la miche : la dernière ligne reprend le prénom et l'heure de la commande -->
@@ -175,7 +181,7 @@
       <li class="pour-vous"><time id="n-heure">9 h</time><p id="n-qui">Elle vous attend derrière le comptoir.</p></li>
     </ol>
     <dl><div><dt>Farine</dt><dd>Moulin de la Baysse, à 20 km</dd></div><div><dt>Beurre</dt><dd>AOP Charentes-Poitou</dd></div><div><dt>Œufs</dt><dd>Ferme des Trois Chênes, plein air</dd></div></dl>
-    <p class="note">Boulangers et fournisseurs d’exemple, photos d’illustration : c’est un site de démonstration.</p>
+    <p class="note">Boulangers et fournisseurs d’exemple, photos d’illustration.</p>
   </section>
 
   <section class="questions" id="questions" aria-labelledby="t-q">

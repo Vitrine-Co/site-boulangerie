@@ -27,6 +27,7 @@
   // Une fournée existe si la boutique est ouverte à ce moment-là
   const fournees = (d) => $$('.grille li').filter((l) => (jourDe(d) || !('semaine' in l.dataset)) && services(d).some(([a, b]) => Math.max(+l.dataset.m, a) < b && +l.dataset.m >= a - 30));
 
+  const habituel = Object.fromEntries($$('.horaires div').map((l) => [l.dataset.jour, $('dd', l).innerHTML]));
   function etat() {
     const { date, min } = ici(), auj = services(date), cours = auj.find(([a, b]) => min >= a && min < b);
     let texte;
@@ -38,11 +39,12 @@
     }
     $('#etat').textContent = texte; $('#etat').className = cours ? 'ouvert' : 'ferme';
     $('#etat-long').textContent = texte; $('#etat-long').classList.toggle('est-ouvert', !!cours);
+    $('#auj').textContent = auj.length ? `Aujourd’hui, ${auj.map(([a, b]) => `${lire(a)} à ${lire(b)}`).join(' et ')}` : 'Fermé aujourd’hui';
     $$('.horaires div').forEach((l) => l.classList.toggle('auj', +l.dataset.jour === jourDe(date)));
     for (let i = 0; i < 7; i += 1) {
       const d = plus(date, i), s = services(d), mj = d.slice(5);
       if (JSON.stringify(s) === JSON.stringify(S[jourDe(d)])) continue;
-      $(`.horaires [data-jour="${jourDe(d)}"] dd`).textContent = s.length ? `${lire(s[0][0])} à ${lire(s[0][1])}, ce ${+d.slice(8)} décembre` : `fermé ce ${mj === '01-01' ? '1er janvier' : '25 décembre'}`;
+      $(`.horaires [data-jour="${jourDe(d)}"] dd`).innerHTML = `<s>${habituel[jourDe(d)]}</s><strong>${s.length ? `${lire(s[0][0])} à ${lire(s[0][1])} ce ${+d.slice(8)} décembre` : `Fermé ce ${mj === '01-01' ? '1er janvier' : '25 décembre'}`}</strong>`;
     }
     // Les heures du four, pour aujourd'hui ou le prochain jour ouvert
     let d = date, l = fournees(d), suite = l.find((x) => +x.dataset.m > min);
@@ -80,6 +82,7 @@
       const q = panier.get(l) || 0;
       l.classList.toggle('pris', q > 0); $('.moins', l).hidden = !q; $('output', l).hidden = !q; $('output', l).textContent = q; $('.plus', l).textContent = q ? '+' : 'Ajouter'; $('.plus', l).classList.toggle('vide', !q);
     });
+    if (panier.size) $('#vide').textContent = '';
     const boite = $('#panier'); boite.textContent = '';
     const lignes = articles.filter((l) => panier.has(l));
     if (!lignes.length) {
@@ -138,7 +141,7 @@
     texte.style.fontSize = '';
     const l = texte.getComputedTextLength(); if (l > 960) texte.style.fontSize = `${Math.floor(158 * 960 / l)}px`;
     $('#quand-bande').textContent = n && jour.value ? `${enClair(jour.value)}, ${lire(+heure.value)}` : 'La Fournée de Soual';
-    $('#t-quand').textContent = jour.value ? `${enClair(jour.value)}, ${lire(+heure.value)}`.replace(/^./, (c) => c.toUpperCase()) : '';
+    $('#t-quand').textContent = jour.value && panier.size ? `${enClair(jour.value)}, ${lire(+heure.value)}`.replace(/^./, (c) => c.toUpperCase()) : '';
     const miche = panier.has(articles[0]);
     $('#n-heure').textContent = miche ? lire(+heure.value) : '9\u00a0h';
     $('#n-qui').textContent = n && miche ? `${n}, elle vous attend derrière le comptoir.` : 'Elle vous attend derrière le comptoir.';
@@ -185,7 +188,7 @@
     const annoncer = (m) => { retour.textContent = m; retour.scrollIntoView({ block: 'center' }); };
     // Une fois partie, la commande laisse place à sa confirmation
     const confirmer = (m) => { form.classList.add('partie'); $('#c-titre').textContent = `${nom.value.trim()}, c’est noté`; $('#c-texte').textContent = m; $('#confirme').hidden = false; $('#confirme').focus({ preventScroll: true }); form.scrollIntoView({ block: 'start' }); };
-    if (!panier.size) { annoncer('Votre commande est vide. Ajoutez un pain, puis réessayez.'); $('#panier button').focus(); return; }
+    if (!panier.size) { $('#vide').textContent = 'Votre commande est vide. Ajoutez au moins un article.'; $('#panier button').focus({ preventScroll: true }); $('.ticket').scrollIntoView({ block: 'center' }); return; }
     const faux = champs.filter((c) => !controler(c)); if (faux.length) { faux[0].focus(); return; }
     const recap = `Rendez-vous ${enClair(jour.value)} à ${lire(+heure.value)}, avenue de Castres. Vous paierez ${euro(total())} au comptoir.`;
     if (form.action.includes('VOTRE_ID')) { confirmer(`${recap} Démonstration\u00a0: rien n’a été envoyé. Sur le vrai site, votre commande arriverait directement au fournil.`); return; }

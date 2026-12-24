@@ -10,7 +10,7 @@ h1,h2,h3{font-family:var(--titre);font-weight:400;text-wrap:balance}
 h2{font-size:clamp(2.1rem,1.4rem + 3vw,3.9rem);line-height:1.02;letter-spacing:-.01em;color:var(--bleu)}
 h3{font-size:1.7rem;line-height:1.1;color:var(--bleu)}
 a{color:inherit}img,svg{display:block;max-width:100%;height:auto}
-section{padding:clamp(42px,7vw,100px) var(--marge)}
+section{padding:clamp(42px,5.6vw,82px) var(--marge)}
 main{overflow-x:clip}
 :focus-visible{outline:3px solid var(--encre);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 [hidden]{display:none!important}
@@ -177,3 +177,8 @@ dt{font-weight:700}
 @media (max-width:639px){section{padding-block:36px}.articles li{padding:7px 0;min-height:62px}.rayon{margin-top:26px}.deux img{height:150px;margin-top:22px}.nuit{gap:18px}.nuit img{height:190px}.nuit ol li{padding:9px 0}.nuit p,.nuit h2+p{line-height:1.45}.horaires div{padding:7px 0}}
 .raccourcis{top:72px}
 @media (min-width:1000px){.raccourcis{top:auto}}
+.alerte:not(:empty){background:#fff;color:#a3200f;font-weight:700;padding:12px 14px;margin-top:14px;border-left:6px solid #a3200f}
+.ou{margin-top:18px;font-weight:600;display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.ou a{display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:2px;text-underline-offset:4px}
+.horaires strong{display:block}.v-plan .pp{fill:#fff}
+.qui .aide a{display:inline-block;padding:10px 0;margin:-10px 0}
+.horaires s{font-weight:400;color:var(--gris)}
