@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Fournée de Soual, boulangerie à Soual : prix et commande</title>
-<meta name="description" content="Boulangerie à Soual (Tarn) : heures des fournées, tous les prix, miche au levain à 6,20 €. Commandez, votre pain vous attend avec votre prénom dessus.">
+<title>La Fournée de Soual, boulangerie à Soual : prix, horaires, fournées</title>
+<meta name="description" content="Boulangerie à Soual (Tarn) : heures des fournées, tous les prix, miche au levain à 6,20 €, horaires et accès. Un appel, et votre pain vous attend à votre nom.">
 <link rel="canonical" href="https://vitrine-co.github.io/site-boulangerie/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://vitrine-co.github.io/site-boulangerie/">
 <meta property="og:title" content="La Fournée de Soual, boulangerie à Soual">
-<meta property="og:description" content="Votre pain vous attend, à votre nom. Fournées, prix et commande.">
+<meta property="og:description" content="Votre pain vous attend, à votre nom. Fournées, prix et horaires.">
 <meta property="og:image" content="https://vitrine-co.github.io/site-boulangerie/partage.jpg"><meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c4a8f">
@@ -23,15 +23,14 @@
 <header class="tete">
   <div class="marque"><a href="#haut">La Fournée de Soual</a><a id="etat" href="#venir">Boulangerie à Soual</a></div>
   <nav class="nav" aria-label="Sections"><a href="#fournees">Fournées</a><a href="#prix">Prix</a><a href="#venir">Horaires et accès</a><a href="#questions">Questions</a></nav>
-  <a class="tel" href="tel:+33536492271">05 36 49 22 71</a>
-  <a class="bouton b-tete" href="#commande">Commander</a>
+  <a class="bouton b-tete" href="tel:+33536492271">05 36 49 22 71</a>
   <details class="menu" id="menu"><summary>Menu</summary>
-    <nav aria-label="Menu"><a href="#fournees">Les heures du four</a><a href="#prix">Tous les prix</a><a href="#commande">Votre commande</a><a href="#venir">Horaires et accès</a><a href="#questions">Vos questions</a><a href="tel:+33536492271">Appeler le 05 36 49 22 71</a></nav>
+    <nav aria-label="Menu"><a href="#fournees">Les heures du four</a><a href="#prix">Tous les prix</a><a href="#reserver">Réserver votre pain</a><a href="#venir">Horaires et accès</a><a href="#questions">Vos questions</a><a href="tel:+33536492271">Appeler le 05 36 49 22 71</a></nav>
   </details>
 </header>
 
 <main id="haut">
-  <!-- La bande de papier : le prénom saisi s'y écrit et suit jusqu'à la commande -->
+  <!-- La bande de papier : le prénom saisi s'y écrit, puis revient plus bas dans la page -->
   <section class="accueil" aria-labelledby="titre">
     <h1 id="titre"><span>Boulangerie à Soual.</span> Votre pain vous attend, à votre nom.</h1>
     <figure class="miche">
@@ -46,11 +45,11 @@
         <text class="petit"><textPath href="#ligne2" startOffset="50%" id="quand-bande">La Fournée de Soual</textPath></text>
       </svg>
     </figure>
-    <form class="signer" id="signer">
+    <div class="signer">
       <label for="prenom0">Quel prénom sur la bande ?</label>
-      <div><input id="prenom0" type="text" maxlength="24" autocomplete="given-name" placeholder="Votre prénom"><button class="bouton">Commander la miche, 6,20 €</button></div>
-      <p><a href="#prix">Autre chose</a> <a href="#venir">Horaires</a> <a href="tel:+33536492271">Appeler</a></p>
-    </form>
+      <div><input id="prenom0" type="text" maxlength="24" autocomplete="given-name" enterkeyhint="done" placeholder="Votre prénom"><a class="bouton" id="appel" href="tel:+33536492271">Réserver au 05 36 49 22 71</a></div>
+      <p><a href="#prix">Les prix</a> <a href="#venir">Horaires et accès</a></p>
+    </div>
   </section>
 
   <section class="four" id="fournees" aria-labelledby="t-four">
@@ -73,14 +72,14 @@
     <nav class="raccourcis" aria-label="Rayons"><a href="#pains">Pains</a><a href="#viennoiseries">Matin</a><a href="#midi">Midi</a><a href="#gateaux">Gâteaux</a></nav>
     <div class="deux inverse d-pains">
     <details class="rayon" open>
-      <summary><h3 id="pains">Les pains</h3></summary><p class="aide">Tranchés gratuitement : dites-le en commandant.</p>
+      <summary><h3 id="pains">Les pains</h3></summary><p class="aide">Tranchés gratuitement, il suffit de demander.</p>
       <ul class="articles">
-        <li data-id="miche" data-nom="Miche au levain" data-prix="6.20" data-delai="1" data-pret="480"><div><h4>Miche au levain</h4><p>Froment et un peu de seigle, 1 kg. Se garde cinq jours.</p><p class="alg">Allergènes : gluten</p></div><b>6,20 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Miche au levain" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Miche au levain">Ajouter</button></div></li>
-        <li data-id="tradition" data-nom="Baguette tradition" data-prix="1.30" data-delai="1" data-pret="390"><div><h4>Baguette tradition</h4><p>250 g. La pâte repose une nuit au froid.</p><p class="alg">Allergènes : gluten</p></div><b>1,30 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Baguette tradition" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Baguette tradition">Ajouter</button></div></li>
-        <li data-id="baguette" data-nom="Baguette ordinaire" data-prix="1.05" data-delai="1" data-pret="390"><div><h4>Baguette ordinaire</h4><p>250 g, croûte fine, mie blanche.</p><p class="alg">Allergènes : gluten</p></div><b>1,05 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Baguette ordinaire" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Baguette ordinaire">Ajouter</button></div></li>
-        <li data-id="complet" data-nom="Pain complet" data-prix="3.20" data-delai="1" data-pret="480"><div><h4>Pain complet</h4><p>500 g, farine complète de blé.</p><p class="alg">Allergènes : gluten</p></div><b>3,20 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Pain complet" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Pain complet">Ajouter</button></div></li>
-        <li data-id="seigle" data-nom="Pain de seigle" data-prix="3.90" data-delai="1" data-pret="570"><div><h4>Pain de seigle</h4><p>500 g, dense. Tranché fin, avec du beurre.</p><p class="alg">Allergènes : gluten</p></div><b>3,90 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Pain de seigle" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Pain de seigle">Ajouter</button></div></li>
-        <li data-id="noix" data-nom="Pain aux noix" data-prix="4.10" data-delai="1" data-pret="570"><div><h4>Pain aux noix</h4><p>400 g, des noix à chaque tranche.</p><p class="alg">Allergènes : gluten, fruits à coque</p></div><b>4,10 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Pain aux noix" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Pain aux noix">Ajouter</button></div></li>
+        <li data-id="miche"><div><h4>Miche au levain</h4><p>Froment et un peu de seigle, 1 kg. Se garde cinq jours.</p><p class="alg">Allergènes : gluten</p></div><b>6,20 €</b></li>
+        <li data-id="tradition"><div><h4>Baguette tradition</h4><p>250 g. La pâte repose une nuit au froid.</p><p class="alg">Allergènes : gluten</p></div><b>1,30 €</b></li>
+        <li data-id="baguette"><div><h4>Baguette ordinaire</h4><p>250 g, croûte fine, mie blanche.</p><p class="alg">Allergènes : gluten</p></div><b>1,05 €</b></li>
+        <li data-id="complet"><div><h4>Pain complet</h4><p>500 g, farine complète de blé.</p><p class="alg">Allergènes : gluten</p></div><b>3,20 €</b></li>
+        <li data-id="seigle"><div><h4>Pain de seigle</h4><p>500 g, dense. Tranché fin, avec du beurre.</p><p class="alg">Allergènes : gluten</p></div><b>3,90 €</b></li>
+        <li data-id="noix"><div><h4>Pain aux noix</h4><p>400 g, des noix à chaque tranche.</p><p class="alg">Allergènes : gluten, fruits à coque</p></div><b>4,10 €</b></li>
       </ul>
     </details>
     <img src="img/tranches.webp" srcset="img/tranches-700.webp 700w, img/tranches.webp 1000w" sizes="(min-width:1000px) 50vw, 100vw" width="1000" height="750" loading="lazy" alt="Miche au levain tranchée sur une planche en bois">
@@ -89,10 +88,10 @@
     <details class="rayon" open>
       <summary><h3 id="viennoiseries">Le matin</h3></summary><p class="aide">Tout est roulé ici, au beurre.</p>
       <ul class="articles">
-        <li data-id="croissant" data-nom="Croissant" data-prix="1.20" data-delai="1" data-pret="390"><div><h4>Croissant</h4><p>Feuilleté la veille, doré à l’œuf.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>1,20 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Croissant" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Croissant">Ajouter</button></div></li>
-        <li data-id="chocolatine" data-nom="Chocolatine" data-prix="1.30" data-delai="1" data-pret="390"><div><h4>Chocolatine</h4><p>Deux barres de chocolat, et ici on dit chocolatine.</p><p class="alg">Allergènes : gluten, lait, œuf, soja</p></div><b>1,30 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Chocolatine" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Chocolatine">Ajouter</button></div></li>
-        <li data-id="raisins" data-nom="Pain aux raisins" data-prix="1.60" data-delai="1" data-pret="390"><div><h4>Pain aux raisins</h4><p>Crème pâtissière, raisins gonflés au rhum.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>1,60 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Pain aux raisins" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Pain aux raisins">Ajouter</button></div></li>
-        <li data-id="brioche" data-nom="Brioche à partager" data-prix="7.50" data-delai="1" data-pret="570"><div><h4>Brioche à partager</h4><p>Six parts, fleur d’oranger.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>7,50 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Brioche à partager" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Brioche à partager">Ajouter</button></div></li>
+        <li data-id="croissant"><div><h4>Croissant</h4><p>Feuilleté la veille, doré à l’œuf.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>1,20 €</b></li>
+        <li data-id="chocolatine"><div><h4>Chocolatine</h4><p>Deux barres de chocolat, et ici on dit chocolatine.</p><p class="alg">Allergènes : gluten, lait, œuf, soja</p></div><b>1,30 €</b></li>
+        <li data-id="raisins"><div><h4>Pain aux raisins</h4><p>Crème pâtissière, raisins gonflés au rhum.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>1,60 €</b></li>
+        <li data-id="brioche"><div><h4>Brioche à partager</h4><p>Six parts, fleur d’oranger.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>7,50 €</b></li>
       </ul>
     </details>
     <img src="img/croissants.webp" srcset="img/croissants-700.webp 700w, img/croissants.webp 1200w" sizes="(min-width:1000px) 50vw, 100vw" width="1200" height="800" loading="lazy" alt="Croissants dorés sur leur plaque, vus de dessus">
@@ -100,50 +99,33 @@
     <details class="rayon" open>
       <summary><h3 id="midi">Le midi</h3></summary><p class="aide">Prêt à 11 h, tous les jours sauf le mercredi.</p>
       <ul class="articles">
-        <li data-id="jambon" data-nom="Jambon beurre" data-prix="4.20" data-delai="1" data-pret="660"><div><h4>Jambon beurre</h4><p>Demi-baguette tradition, jambon à l’os.</p><p class="alg">Allergènes : gluten, lait</p></div><b>4,20 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Jambon beurre" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Jambon beurre">Ajouter</button></div></li>
-        <li data-id="quiche" data-nom="Quiche aux lardons" data-prix="3.90" data-delai="1" data-pret="660"><div><h4>Quiche aux lardons</h4><p>La part. On vous la réchauffe.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>3,90 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Quiche aux lardons" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Quiche aux lardons">Ajouter</button></div></li>
-        <li data-id="poireaux" data-nom="Quiche aux poireaux" data-prix="3.90" data-delai="1" data-pret="660"><div><h4>Quiche aux poireaux</h4><p>La part, sans viande.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>3,90 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Quiche aux poireaux" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Quiche aux poireaux">Ajouter</button></div></li>
-        <li data-id="fougasse" data-nom="Fougasse aux fritons" data-prix="3.80" data-delai="1" data-pret="660"><div><h4>Fougasse aux fritons</h4><p>Fritons de canard, pour deux.</p><p class="alg">Allergènes : gluten</p></div><b>3,80 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Fougasse aux fritons" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Fougasse aux fritons">Ajouter</button></div></li>
-        <li class="formule"><div><h4>Formule du midi</h4><p>Sandwich, dessert et boisson, à composer sur place.</p></div><b>8,50 €</b><span>au comptoir</span></li>
+        <li data-id="jambon"><div><h4>Jambon beurre</h4><p>Demi-baguette tradition, jambon à l’os.</p><p class="alg">Allergènes : gluten, lait</p></div><b>4,20 €</b></li>
+        <li data-id="quiche"><div><h4>Quiche aux lardons</h4><p>La part. On vous la réchauffe.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>3,90 €</b></li>
+        <li data-id="poireaux"><div><h4>Quiche aux poireaux</h4><p>La part, sans viande.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>3,90 €</b></li>
+        <li data-id="fougasse"><div><h4>Fougasse aux fritons</h4><p>Fritons de canard, pour deux.</p><p class="alg">Allergènes : gluten</p></div><b>3,80 €</b></li>
+        <li class="formule"><div><h4>Formule du midi</h4><p>Sandwich, dessert et boisson, à composer sur place.</p></div><b>8,50 €</b></li>
       </ul>
     </details>
     <div class="deux inverse">
     <details class="rayon" open>
       <summary><h3 id="gateaux">Les gâteaux</h3></summary><p class="aide">Six parts, à commander deux jours avant.</p>
       <ul class="articles">
-        <li data-id="citron" data-nom="Tarte au citron meringuée" data-prix="19" data-delai="2" data-pret="600"><div><h4>Tarte au citron meringuée</h4><p>La meringue est brûlée le matin même.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>19 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Tarte au citron meringuée" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Tarte au citron meringuée">Ajouter</button></div></li>
-        <li data-id="croustade" data-nom="Croustade aux pommes" data-prix="17" data-delai="2" data-pret="600"><div><h4>Croustade aux pommes</h4><p>Pâte étirée à la main, armagnac.</p><p class="alg">Allergènes : gluten, lait, sulfites</p></div><b>17 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Croustade aux pommes" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Croustade aux pommes">Ajouter</button></div></li>
-        <li data-id="saison" data-nom="Fondant au chocolat" data-prix="18" data-delai="2" data-pret="600"><div><h4>Fondant au chocolat</h4><p>Chocolat noir, peu de farine.</p><p class="alg">Allergènes : gluten, lait, œuf, soja</p></div><b>18 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Fondant au chocolat" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Fondant au chocolat">Ajouter</button></div></li>
-        <li class="formule"><div><h4>Gâteau d’anniversaire</h4><p>Jusqu’à trente parts, avec un prénom. Appelez une semaine avant.</p></div><b>3,20 €</b><span>la part</span></li>
+        <li data-id="citron"><div><h4>Tarte au citron meringuée</h4><p>La meringue est brûlée le matin même.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>19 €</b></li>
+        <li data-id="croustade"><div><h4>Croustade aux pommes</h4><p>Pâte étirée à la main, armagnac.</p><p class="alg">Allergènes : gluten, lait, sulfites</p></div><b>17 €</b></li>
+        <li data-id="saison"><div><h4>Fondant au chocolat</h4><p>Chocolat noir, peu de farine.</p><p class="alg">Allergènes : gluten, lait, œuf, soja</p></div><b>18 €</b></li>
+        <li class="formule"><div><h4>Gâteau d’anniversaire</h4><p>Jusqu’à trente parts, avec un prénom. Appelez une semaine avant.</p></div><b>3,20 € la part</b></li>
       </ul>
     </details>
     <img src="img/tarte.webp" width="900" height="794" loading="lazy" alt="Tarte au citron meringuée, une part déjà coupée">
     </div>
   </section>
 
-  <section class="commande" id="commande" aria-labelledby="t-com">
-    <form id="form" action="https://formspree.io/f/VOTRE_ID" method="POST" novalidate>
-      <div class="ticket">
-        <h2 id="t-com">Votre commande</h2>
-        <p class="alerte" id="vide" role="alert"></p>
-        <p id="t-quand"></p>
-        <div id="panier" aria-live="polite"><p>Pour commander sans la liste, appelez le 05 36 49 22 71.</p></div>
-        <a class="lien" href="#prix">Ajouter autre chose</a>
-        <input type="hidden" name="commande" id="resume"><input type="text" name="_gotcha" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-      </div>
-      <div class="qui">
-        <div class="rang"><div><label for="jour">Jour</label><select id="jour" name="jour"></select></div>
-        <div><label for="heure">Heure</label><select id="heure" name="heure"></select></div></div>
-        <p class="aide" id="chaud"></p>
-        <div class="rang"><div><label for="nom">Prénom sur la bande</label><input id="nom" name="nom" type="text" maxlength="24" autocomplete="given-name"><p class="erreur" id="e-nom"></p></div>
-        <div><label for="telephone">Votre téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel"><p class="erreur" id="e-telephone"></p></div></div>
-        <div class="mot"><label for="mot">Une précision ? <span>(facultatif)</span></label><input id="mot" name="mot" type="text" maxlength="140" placeholder="Par exemple, pain tranché"></div>
-        <button class="bouton" id="envoyer">Envoyer ma commande</button>
-        <p class="aide">Vous payez en venant chercher. Votre numéro ne sert qu’à vous prévenir en cas de souci. Démonstration : rien n’est envoyé. <a href="mentions-legales.html">Vos données</a></p>
-        <p class="retour" id="retour" role="status"></p>
-        <div id="confirme" tabindex="-1" hidden><h3 id="c-titre">C’est noté</h3><p id="c-texte"></p><button type="button" class="bouton" id="modifier">Modifier la commande</button></div>
-      </div>
-    </form>
+  <!-- Réserver : la phrase à dire au téléphone reprend le prénom de la bande -->
+  <section class="reserver" id="reserver" aria-labelledby="t-res">
+    <div class="r-texte"><h2 id="t-res">Un coup de fil, et c’est mis de côté</h2>
+      <p>Appelez la veille avant 19 h, ou deux jours avant pour un gâteau. Pour aujourd’hui, Maud vous dit ce qu’il reste.</p>
+      <a class="numero" href="tel:+33536492271">05 36 49 22 71</a></div>
+    <blockquote class="r-dire"><p>« Bonjour Maud, une miche pour <strong id="dire-nom">Marion</strong>, je passe demain matin. »</p><footer>C’est tout. On écrit votre prénom sur la bande.</footer></blockquote>
   </section>
 
   <section class="venir" id="venir" aria-labelledby="t-venir">
@@ -168,16 +150,16 @@
       </div>
   </section>
 
-  <!-- La nuit de la miche : la dernière ligne reprend le prénom et l'heure de la commande -->
+  <!-- La nuit de la miche : la dernière ligne reprend le prénom de la bande -->
   <section class="nuit" aria-labelledby="t-nuit">
-    <div class="nuit-tete"><h2 id="t-nuit">La nuit de votre miche</h2><p>Vous commandez le soir, elle sort du four le matin. Entre les deux, Julien travaille et Maud ouvre la boutique.</p></div>
+    <div class="nuit-tete"><h2 id="t-nuit">La nuit de votre miche</h2><p>Vous appelez dans la journée, elle sort du four le lendemain matin. Entre les deux, Julien travaille et Maud ouvre la boutique.</p></div>
     <img src="img/petrin.webp" width="1100" height="880" loading="lazy" alt="Des mains farinées pétrissent une pâte sur le plan de travail">
     <ol>
-      <li><time>19 h</time><p>Maud compte les commandes. Julien mélange farine, eau, sel et levain, le même depuis 2014.</p></li>
+      <li><time>19 h</time><p>Maud compte les réservations. Julien mélange farine, eau, sel et levain, le même depuis 2014.</p></li>
       <li><time>3 h</time><p>La pâte a doublé. Il la pèse et la façonne à la main, une par une.</p></li>
       <li><time>7 h</time><p>Un coup de lame, un peu de farine, et au four pour une heure.</p></li>
       <li><time>8 h</time><p>Elle sort. Maud écrit votre prénom sur la bande.</p></li>
-      <li class="pour-vous"><time id="n-heure">9 h</time><p id="n-qui">Elle vous attend derrière le comptoir.</p></li>
+      <li class="pour-vous"><time>9 h</time><p id="n-qui">Elle vous attend derrière le comptoir.</p></li>
     </ol>
     <dl><div><dt>Farine</dt><dd>Moulin de la Baysse, à 20 km</dd></div><div><dt>Beurre</dt><dd>AOP Charentes-Poitou</dd></div><div><dt>Œufs</dt><dd>Ferme des Trois Chênes, plein air</dd></div></dl>
     <p class="note">Boulangers et fournisseurs d’exemple, photos d’illustration.</p>
@@ -185,14 +167,14 @@
 
   <section class="questions" id="questions" aria-labelledby="t-q">
     <div class="q-tete"><h2 id="t-q">On nous demande souvent</h2><p>Une autre question ? Maud répond au <a class="lien" href="tel:+33536492271">05 36 49 22 71</a></p></div>
-    <div><details><summary>Jusqu’à quand puis-je commander ?</summary><p>Jusqu’à 19 h pour le prochain jour ouvert, et deux jours avant pour un gâteau. Pour aujourd’hui, appelez : Maud vous dit ce qu’il reste.</p></details><details><summary>Quand est-ce que je paie ?</summary><p>En venant chercher la commande. Carte dès 1 €, espèces et titres-restaurant.</p></details><details><summary>Et si j’arrive en retard ?</summary><p>On garde votre commande jusqu’à la fermeture du jour. Au-delà, prévenez-nous.</p></details><details><summary>Avez-vous du pain sans gluten ?</summary><p>Non. Il y a de la farine partout dans le fournil, nous ne pourrions pas vous le garantir. Les allergènes de chaque produit sont dans les prix.</p></details><details><summary>Un gâteau d’anniversaire ?</summary><p>Oui, jusqu’à trente parts, à 3,20 € la part, avec un prénom écrit dessus. Appelez une semaine avant.</p></details><details><summary>Comment garder la miche ?</summary><p>Dans un torchon, posée sur la tranche. Le cinquième jour, elle fait de très bonnes tartines grillées.</p></details></div>
+    <div><details><summary>Faut-il réserver ?</summary><p>Non, la boutique est là pour ça. Mais la miche part vite le samedi : un appel la veille, et la vôtre vous attend.</p></details><details><summary>Comment payer ?</summary><p>Au comptoir, par carte dès 1 €, en espèces ou en titres-restaurant.</p></details><details><summary>Et si j’arrive en retard ?</summary><p>On garde votre pain jusqu’à la fermeture du jour. Au-delà, prévenez-nous.</p></details><details><summary>Avez-vous du pain sans gluten ?</summary><p>Non. Il y a de la farine partout dans le fournil, nous ne pourrions pas vous le garantir. Les allergènes de chaque produit sont dans les prix.</p></details><details><summary>Un gâteau d’anniversaire ?</summary><p>Oui, jusqu’à trente parts, à 3,20 € la part, avec un prénom écrit dessus. Appelez une semaine avant.</p></details><details><summary>Comment garder la miche ?</summary><p>Dans un torchon, posée sur la tranche. Le cinquième jour, elle fait de très bonnes tartines grillées.</p></details></div>
   </section>
 </main>
 
 <footer class="pied"><p class="marque">La Fournée de Soual</p>
   <p>Boulangerie fictive : site de démonstration conçu par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a>. Aucun avis client n’a été inventé.</p>
   <p><a href="mentions-legales.html">Mentions légales</a></p></footer>
-<div class="barre" id="barre"><a class="b-appel" href="tel:+33536492271">Appeler</a><a class="bouton" href="#commande" id="b-com">Commander</a></div>
+<div class="barre" id="barre"><a class="b-appel" href="#venir">Horaires</a><a class="bouton" href="tel:+33536492271">Appeler la boulangerie</a></div>
 <script src="js/main.js" defer></script>
 </body>
 </html>
