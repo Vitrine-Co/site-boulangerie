@@ -20,8 +20,11 @@
     return S[jourDe(d)];
   };
   const lire = (m) => Math.floor(m / 60) + '\u00a0h' + (m % 60 ? '\u00a0' + String(m % 60).padStart(2, '0') : '');
+  // La première fournée sort à l'ouverture : 6 h 30, ou 7 h le dimanche
+  const premiere = (d) => { const l = $('.grille li'), s = services(d)[0]; if (s) { l.dataset.m = s[0]; $('time', l).textContent = lire(s[0]); $('time', l).dateTime = `0${Math.floor(s[0] / 60)}:${String(s[0] % 60).padStart(2, '0')}`; } };
   // Une fournée existe si la boutique est ouverte à ce moment-là
-  const fournees = (d) => $$('.grille li').filter((l) => (jourDe(d) || !('semaine' in l.dataset)) && services(d).some(([a, b]) => Math.max(+l.dataset.m, a) < b && +l.dataset.m >= a - 30));
+  const fournees = (d) => { premiere(d); return fourneesDe(d); };
+  const fourneesDe = (d) => $$('.grille li').filter((l) => (jourDe(d) || !('semaine' in l.dataset)) && services(d).some(([a, b]) => Math.max(+l.dataset.m, a) < b && +l.dataset.m >= a - 30));
 
   const habituel = Object.fromEntries($$('.horaires div').map((l) => [l.dataset.jour, $('dd', l).innerHTML]));
   function etat() {
@@ -42,6 +45,13 @@
       if (JSON.stringify(s) === JSON.stringify(S[jourDe(d)])) continue;
       $(`.horaires [data-jour="${jourDe(d)}"] dd`).innerHTML = `<s>${habituel[jourDe(d)]}</s><strong>${s.length ? `${lire(s[0][0])} à ${lire(s[0][1])} ce ${+d.slice(8)} décembre` : `Fermé ce ${mj === '01-01' ? '1er janvier' : '25 décembre'}`}</strong>`;
     }
+    // Réserver : on appelle un jour ouvert, avant 19 h ou la fermeture, pour le jour ouvert suivant
+    const limite = (d) => { const s = services(d); return s.length ? Math.min(1140, s[s.length - 1][1]) : 0; };
+    const suivant = (d) => { do d = plus(d, 1); while (!services(d).length); return d; };
+    const appel = min < limite(date) ? date : suivant(date), venue = suivant(appel);
+    const nommer = (d) => d === date ? 'aujourd’hui' : d === plus(date, 1) ? 'demain' : JOURS[jourDe(d)];
+    $('#delai').textContent = `Pour ${nommer(venue)} matin, appelez ${nommer(appel)} avant ${lire(limite(appel))}.`;
+    $('#dire-jour').textContent = nommer(venue);
     // Les heures du four, pour aujourd'hui ou le prochain jour ouvert
     let d = date, l = fournees(d), suite = l.find((x) => +x.dataset.m > min);
     if (!suite) { do { d = plus(d, 1); l = fournees(d); } while (!l.length); [suite] = l; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Fournée de Soual, boulangerie à Soual : prix, horaires, fournées</title>
+<title>Boulangerie à Soual : prix, horaires, fournées | La Fournée</title>
 <meta name="description" content="Boulangerie à Soual (Tarn) : heures des fournées, tous les prix, miche au levain à 6,20 €, horaires et accès. Un appel, et votre pain vous attend à votre nom.">
 <link rel="canonical" href="https://vitrine-co.github.io/site-boulangerie/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://vitrine-co.github.io/site-boulangerie/">
@@ -20,6 +20,7 @@
 </head>
 <body>
 <a class="saut" href="#prix">Aller aux prix</a>
+<p class="demo">Site de démonstration, boulangerie fictive</p>
 <header class="tete">
   <div class="marque"><a href="#haut">La Fournée de Soual</a><a id="etat" href="#venir">Boulangerie à Soual</a></div>
   <nav class="nav" aria-label="Sections"><a href="#fournees">Fournées</a><a href="#prix">Prix</a><a href="#venir">Horaires et accès</a><a href="#questions">Questions</a></nav>
@@ -47,7 +48,8 @@
     </figure>
     <div class="signer">
       <label for="prenom0">Quel prénom sur la bande ?</label>
-      <div><input id="prenom0" type="text" maxlength="24" autocomplete="given-name" enterkeyhint="done" placeholder="Votre prénom"><a class="bouton" id="appel" href="tel:+33536492271">Réserver au 05 36 49 22 71</a></div>
+      <div><input id="prenom0" type="text" maxlength="30" aria-describedby="note-prenom" autocomplete="given-name" enterkeyhint="done" placeholder="Votre prénom"><a class="bouton" id="appel" href="tel:+33536492271">Réserver au 05 36 49 22 71</a></div>
+      <p class="note-prenom" id="note-prenom">Le prénom, c’est pour voir votre bande. On réserve par téléphone.</p>
       <p><a href="#prix">Les prix</a> <a href="#venir">Horaires et accès</a></p>
     </div>
   </section>
@@ -123,9 +125,9 @@
   <!-- Réserver : la phrase à dire au téléphone reprend le prénom de la bande -->
   <section class="reserver" id="reserver" aria-labelledby="t-res">
     <div class="r-texte"><h2 id="t-res">Un coup de fil, et c’est mis de côté</h2>
-      <p>Appelez la veille avant 19 h, ou deux jours avant pour un gâteau. Pour aujourd’hui, Maud vous dit ce qu’il reste.</p>
+      <p><strong id="delai">Appelez avant la fermeture, le dernier jour ouvert avant votre venue.</strong> Pour un gâteau, comptez deux jours. Pour le jour même, Maud vous dit ce qu’il reste.</p>
       <a class="numero" href="tel:+33536492271">05 36 49 22 71</a></div>
-    <blockquote class="r-dire"><p>« Bonjour Maud, une miche pour <strong id="dire-nom">Marion</strong>, je passe demain matin. »</p><footer>C’est tout. On écrit votre prénom sur la bande.</footer></blockquote>
+    <blockquote class="r-dire"><p>« Bonjour Maud, une miche pour <strong id="dire-nom">Marion</strong>, je passe <span id="dire-jour">samedi</span> matin. »</p><footer>C’est tout. On écrit votre prénom sur la bande.</footer></blockquote>
   </section>
 
   <section class="venir" id="venir" aria-labelledby="t-venir">
@@ -152,7 +154,7 @@
 
   <!-- La nuit de la miche : la dernière ligne reprend le prénom de la bande -->
   <section class="nuit" aria-labelledby="t-nuit">
-    <div class="nuit-tete"><h2 id="t-nuit">La nuit de votre miche</h2><p>Vous appelez dans la journée, elle sort du four le lendemain matin. Entre les deux, Julien travaille et Maud ouvre la boutique.</p></div>
+    <div class="nuit-tete"><h2 id="t-nuit">La nuit de votre miche</h2><p>Vous appelez, et elle sort du four le matin de votre venue. Entre les deux, Julien travaille et Maud ouvre la boutique.</p></div>
     <img src="img/petrin.webp" width="1100" height="880" loading="lazy" alt="Des mains farinées pétrissent une pâte sur le plan de travail">
     <ol>
       <li><time>19 h</time><p>Maud compte les réservations. Julien mélange farine, eau, sel et levain, le même depuis 2014.</p></li>
@@ -167,14 +169,14 @@
 
   <section class="questions" id="questions" aria-labelledby="t-q">
     <div class="q-tete"><h2 id="t-q">On nous demande souvent</h2><p>Une autre question ? Maud répond au <a class="lien" href="tel:+33536492271">05 36 49 22 71</a></p></div>
-    <div><details><summary>Faut-il réserver ?</summary><p>Non, la boutique est là pour ça. Mais la miche part vite le samedi : un appel la veille, et la vôtre vous attend.</p></details><details><summary>Comment payer ?</summary><p>Au comptoir, par carte dès 1 €, en espèces ou en titres-restaurant.</p></details><details><summary>Et si j’arrive en retard ?</summary><p>On garde votre pain jusqu’à la fermeture du jour. Au-delà, prévenez-nous.</p></details><details><summary>Avez-vous du pain sans gluten ?</summary><p>Non. Il y a de la farine partout dans le fournil, nous ne pourrions pas vous le garantir. Les allergènes de chaque produit sont dans les prix.</p></details><details><summary>Un gâteau d’anniversaire ?</summary><p>Oui, jusqu’à trente parts, à 3,20 € la part, avec un prénom écrit dessus. Appelez une semaine avant.</p></details><details><summary>Comment garder la miche ?</summary><p>Dans un torchon, posée sur la tranche. Le cinquième jour, elle fait de très bonnes tartines grillées.</p></details></div>
+    <div><details><summary>Faut-il réserver ?</summary><p>Non, la boutique est là pour ça. Mais la miche part vite le samedi : un appel avant, et la vôtre vous attend.</p></details><details><summary>Comment payer ?</summary><p>Au comptoir, par carte dès 1 €, en espèces ou en titres-restaurant.</p></details><details><summary>Et si j’arrive en retard ?</summary><p>On garde votre pain jusqu’à la fermeture du jour. Au-delà, prévenez-nous.</p></details><details><summary>Avez-vous du pain sans gluten ?</summary><p>Non. Il y a de la farine partout dans le fournil, nous ne pourrions pas vous le garantir. Les allergènes de chaque produit sont dans les prix.</p></details><details><summary>Un gâteau d’anniversaire ?</summary><p>Oui, jusqu’à trente parts, à 3,20 € la part, avec un prénom écrit dessus. Appelez une semaine avant.</p></details><details><summary>Comment garder la miche ?</summary><p>Dans un torchon, posée sur la tranche. Le cinquième jour, elle fait de très bonnes tartines grillées.</p></details></div>
   </section>
 </main>
 
 <footer class="pied"><p class="marque">La Fournée de Soual</p>
   <p>Boulangerie fictive : site de démonstration conçu par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a>. Aucun avis client n’a été inventé.</p>
   <p><a href="mentions-legales.html">Mentions légales</a></p></footer>
-<div class="barre" id="barre"><a class="b-appel" href="#venir">Horaires</a><a class="bouton" href="tel:+33536492271">Appeler la boulangerie</a></div>
+<div class="barre" id="barre"><a class="b-appel" href="#venir">Horaires</a><a class="bouton" href="tel:+33536492271">Appeler</a></div>
 <script src="js/main.js" defer></script>
 </body>
 </html>

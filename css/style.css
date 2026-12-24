@@ -157,7 +157,7 @@ dt{font-weight:700}
 @media (max-width:999px){.petit{font-size:60px}}
 @media (min-width:640px){.rayon summary{pointer-events:none}.moment a{display:inline-flex}}
 @media (max-width:639px){.rayon summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;cursor:pointer}.rayon summary::after{content:"+";font:400 1.9rem/1 var(--titre);color:var(--bleu)}.rayon[open] summary::after{content:"−"}
- .rayon{margin-top:14px}.rayon:not([open]){border-bottom:2px solid var(--bleu)}.deux:has(details:not([open])) img{display:none}.rayon h3{scroll-margin-top:52px}
+ .rayon{margin-top:14px}.rayon:not([open]){border-bottom:2px solid var(--bleu)}.rayon h3{scroll-margin-top:52px}
  .grille{margin-top:16px}.grille li{padding:4px 0;min-height:52px;line-height:1.35;border-bottom-width:3px}.ou{margin-top:10px}
  .questions summary{min-height:52px;padding:6px 0}.v-plan svg{margin-bottom:10px}.accueil{padding-bottom:22px}}
 @media (min-width:1000px){.deux .rayon{align-self:start}.nuit .pour-vous{margin-inline:0;padding-inline:16px}}
@@ -173,3 +173,7 @@ dt{font-weight:700}
 @media (min-width:1000px){.reserver{grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}.r-dire{padding:44px 42px 190px;background:var(--beurre) url(../img/miche-700.webp) 50% calc(100% + 150px)/340px no-repeat}}
 /* Sur ordinateur, chaque photo prend la hauteur de sa liste */
 @media (min-width:1000px){.deux img{height:0;min-height:100%;align-self:stretch}.deux .articles li{padding:15px 0}.deux .articles .formule{padding:15px 14px}.nuit img{height:320px;min-height:0}.nuit ol{display:flex;flex-direction:column}.nuit ol li{flex:1;align-items:center}}
+.demo{background:var(--nuit);color:#fff;text-align:center;font-size:1rem;line-height:1.3;padding:5px 12px}
+.signer .note-prenom{font-size:1rem;color:#dbe6f7;margin-top:10px}.r-texte strong{color:var(--beurre)}
+@media (max-width:999px){.petit{font-size:52px}}
+@media (max-width:639px){.deux img{height:200px}}
