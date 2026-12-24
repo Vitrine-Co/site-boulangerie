@@ -20,7 +20,7 @@
 </head>
 <body>
 <a class="saut" href="#prix">Aller aux prix</a>
-<p class="demo">Site de démonstration, boulangerie fictive</p>
+<p class="demo">Démonstration, boulangerie fictive</p>
 <header class="tete">
   <div class="marque"><a href="#haut">La Fournée de Soual</a><a id="etat" href="#venir">Boulangerie à Soual</a></div>
   <nav class="nav" aria-label="Sections"><a href="#fournees">Fournées</a><a href="#prix">Prix</a><a href="#venir">Horaires et accès</a><a href="#questions">Questions</a></nav>
@@ -47,9 +47,8 @@
       </svg>
     </figure>
     <div class="signer">
-      <label for="prenom0">Quel prénom sur la bande ?</label>
-      <div><input id="prenom0" type="text" maxlength="30" aria-describedby="note-prenom" autocomplete="given-name" enterkeyhint="done" placeholder="Votre prénom"><a class="bouton" id="appel" href="tel:+33536492271">Réserver au 05 36 49 22 71</a></div>
-      <p class="note-prenom" id="note-prenom">Le prénom, c’est pour voir votre bande. On réserve par téléphone.</p>
+      <label for="prenom0">Essayez votre prénom sur la bande</label>
+      <div><input id="prenom0" type="text" maxlength="30" aria-describedby="note-prenom" autocomplete="given-name" enterkeyhint="done" placeholder="Votre prénom"><p class="note-prenom" id="note-prenom">Elle vous plaît ? On vous la garde sur un coup de fil.</p><a class="bouton" id="appel" href="tel:+33536492271">Réserver au 05 36 49 22 71</a></div>
       <p><a href="#prix">Les prix</a> <a href="#venir">Horaires et accès</a></p>
     </div>
   </section>
@@ -70,7 +69,7 @@
   <section class="prix" id="prix" aria-labelledby="t-prix">
     <div class="prix-tete"><h2 id="t-prix">Tous les prix</h2>
       <label class="coche"><input type="checkbox" id="alg"> Voir les allergènes</label></div>
-    <p class="moment"><a href="#gateaux"><b>En ce moment</b> <span id="moment">Fondant au chocolat, 18 €</span></a></p>
+    <p class="moment"><a href="#gateaux"><b>En ce moment</b> <span id="moment">Fondant au chocolat, 18 €, à réserver deux jours avant</span></a></p>
     <nav class="raccourcis" aria-label="Rayons"><a href="#pains">Pains</a><a href="#viennoiseries">Matin</a><a href="#midi">Midi</a><a href="#gateaux">Gâteaux</a></nav>
     <div class="deux inverse d-pains">
     <details class="rayon" open>
@@ -99,23 +98,23 @@
     <img src="img/croissants.webp" srcset="img/croissants-700.webp 700w, img/croissants.webp 1200w" sizes="(min-width:1000px) 50vw, 100vw" width="1200" height="800" loading="lazy" alt="Croissants dorés sur leur plaque, vus de dessus">
     </div>
     <details class="rayon" open>
-      <summary><h3 id="midi">Le midi</h3></summary><p class="aide">Prêt à 11 h, tous les jours sauf le mercredi.</p>
+      <summary><h3 id="midi">Le midi</h3><span>Quiches, fougasse, formule à 8,50 €</span></summary><p class="aide">Prêt à 11 h, tous les jours sauf le mercredi.</p>
       <ul class="articles">
         <li data-id="jambon"><div><h4>Jambon beurre</h4><p>Demi-baguette tradition, jambon à l’os.</p><p class="alg">Allergènes : gluten, lait</p></div><b>4,20 €</b></li>
         <li data-id="quiche"><div><h4>Quiche aux lardons</h4><p>La part. On vous la réchauffe.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>3,90 €</b></li>
         <li data-id="poireaux"><div><h4>Quiche aux poireaux</h4><p>La part, sans viande.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>3,90 €</b></li>
         <li data-id="fougasse"><div><h4>Fougasse aux fritons</h4><p>Fritons de canard, pour deux.</p><p class="alg">Allergènes : gluten</p></div><b>3,80 €</b></li>
-        <li class="formule"><div><h4>Formule du midi</h4><p>Sandwich, dessert et boisson, à composer sur place.</p></div><b>8,50 €</b></li>
+        <li class="formule"><div><h4>Formule du midi</h4><p>Sandwich, dessert et boisson, à composer sur place.</p><p class="alg">Allergènes : selon votre choix, demandez à Maud</p></div><b>8,50 €</b></li>
       </ul>
     </details>
     <div class="deux inverse">
     <details class="rayon" open>
-      <summary><h3 id="gateaux">Les gâteaux</h3></summary><p class="aide">Six parts, à commander deux jours avant.</p>
+      <summary><h3 id="gateaux">Les gâteaux</h3><span>Tarte, croustade, gâteau d’anniversaire</span></summary><p class="aide">Six parts, à commander deux jours avant.</p>
       <ul class="articles">
         <li data-id="citron"><div><h4>Tarte au citron meringuée</h4><p>La meringue est brûlée le matin même.</p><p class="alg">Allergènes : gluten, lait, œuf</p></div><b>19 €</b></li>
         <li data-id="croustade"><div><h4>Croustade aux pommes</h4><p>Pâte étirée à la main, armagnac.</p><p class="alg">Allergènes : gluten, lait, sulfites</p></div><b>17 €</b></li>
         <li data-id="saison"><div><h4>Fondant au chocolat</h4><p>Chocolat noir, peu de farine.</p><p class="alg">Allergènes : gluten, lait, œuf, soja</p></div><b>18 €</b></li>
-        <li class="formule"><div><h4>Gâteau d’anniversaire</h4><p>Jusqu’à trente parts, avec un prénom. Appelez une semaine avant.</p></div><b>3,20 € la part</b></li>
+        <li class="formule"><div><h4>Gâteau d’anniversaire</h4><p>Jusqu’à trente parts, avec un prénom. Appelez une semaine avant.</p><p class="alg">Allergènes : selon votre choix, demandez à Maud</p></div><b>3,20 € la part</b></li>
       </ul>
     </details>
     <img src="img/tarte.webp" width="900" height="794" loading="lazy" alt="Tarte au citron meringuée, une part déjà coupée">
@@ -148,7 +147,7 @@
         <circle cx="376" cy="118" r="25" fill="#ffd34d" stroke="#1c4a8f" stroke-width="6"/><text x="376" y="80" text-anchor="middle" class="nous">La Fournée</text>
       </svg>
       <p><strong>14 avenue de Castres, 81580 Soual.</strong> Parking en face, vingt minutes gratuites. Entrée de plain-pied, porte de 90 cm. À pied, la place des Arcades est à deux minutes. En voiture, Castres est à dix minutes.</p>
-      <p class="liens"><a class="lien" href="tel:+33536492271">05 36 49 22 71</a><a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=14%20Avenue%20de%20Castres%2C%2081580%20Soual">Itinéraire</a></p>
+      <p class="liens"><a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=14%20Avenue%20de%20Castres%2C%2081580%20Soual">Itinéraire</a></p>
       </div>
   </section>
 
@@ -159,8 +158,7 @@
     <ol>
       <li><time>19 h</time><p>Maud compte les réservations. Julien mélange farine, eau, sel et levain, le même depuis 2014.</p></li>
       <li><time>3 h</time><p>La pâte a doublé. Il la pèse et la façonne à la main, une par une.</p></li>
-      <li><time>7 h</time><p>Un coup de lame, un peu de farine, et au four pour une heure.</p></li>
-      <li><time>8 h</time><p>Elle sort. Maud écrit votre prénom sur la bande.</p></li>
+      <li><time>8 h</time><p>Elle sort, après une heure de four. Maud écrit votre prénom sur la bande.</p></li>
       <li class="pour-vous"><time>9 h</time><p id="n-qui">Elle vous attend derrière le comptoir.</p></li>
     </ol>
     <dl><div><dt>Farine</dt><dd>Moulin de la Baysse, à 20 km</dd></div><div><dt>Beurre</dt><dd>AOP Charentes-Poitou</dd></div><div><dt>Œufs</dt><dd>Ferme des Trois Chênes, plein air</dd></div></dl>
@@ -169,7 +167,7 @@
 
   <section class="questions" id="questions" aria-labelledby="t-q">
     <div class="q-tete"><h2 id="t-q">On nous demande souvent</h2><p>Une autre question ? Maud répond au <a class="lien" href="tel:+33536492271">05 36 49 22 71</a></p></div>
-    <div><details><summary>Faut-il réserver ?</summary><p>Non, la boutique est là pour ça. Mais la miche part vite le samedi : un appel avant, et la vôtre vous attend.</p></details><details><summary>Comment payer ?</summary><p>Au comptoir, par carte dès 1 €, en espèces ou en titres-restaurant.</p></details><details><summary>Et si j’arrive en retard ?</summary><p>On garde votre pain jusqu’à la fermeture du jour. Au-delà, prévenez-nous.</p></details><details><summary>Avez-vous du pain sans gluten ?</summary><p>Non. Il y a de la farine partout dans le fournil, nous ne pourrions pas vous le garantir. Les allergènes de chaque produit sont dans les prix.</p></details><details><summary>Un gâteau d’anniversaire ?</summary><p>Oui, jusqu’à trente parts, à 3,20 € la part, avec un prénom écrit dessus. Appelez une semaine avant.</p></details><details><summary>Comment garder la miche ?</summary><p>Dans un torchon, posée sur la tranche. Le cinquième jour, elle fait de très bonnes tartines grillées.</p></details></div>
+    <div><details><summary>Faut-il réserver ?</summary><p>Non, la boutique est là pour ça. Mais la miche part vite le samedi : un appel avant, et la vôtre vous attend.</p></details><details><summary>Comment payer ?</summary><p>Au comptoir, par carte dès 1 €, en espèces ou en titres-restaurant.</p></details><details><summary>Peut-on congeler le pain ?</summary><p>Oui, tranché et le jour même. Passez les tranches au grille-pain sans les décongeler.</p></details><details><summary>Avez-vous du pain sans gluten ?</summary><p>Non. Il y a de la farine partout dans le fournil, nous ne pourrions pas vous le garantir. Les allergènes de chaque produit sont dans les prix.</p></details><details><summary>Une grande quantité, pour une fête ?</summary><p>Appelez une semaine avant. On voit ensemble les pains, les quantités et l’heure.</p></details><details><summary>Comment garder la miche ?</summary><p>Dans un torchon, posée sur la tranche. Le cinquième jour, elle fait de très bonnes tartines grillées.</p></details></div>
   </section>
 </main>
 

@@ -69,7 +69,7 @@
   const cle = plus(ici().date, 3).slice(5, 7), mois = SAISON[+cle - 1];
   if (mois) {
     const l = $('[data-id=saison]'), [n, d, p, a] = mois;
-    $('#moment').textContent = `${n}, ${p}\u00a0€`;
+    $('#moment').textContent = `${n}, ${p}\u00a0€, à réserver deux jours avant`;
     $('h4', l).textContent = n; $('p', l).textContent = d; $('.alg', l).textContent = `Allergènes\u00a0: ${a}`; $('b', l).textContent = `${p}\u00a0€`;
   }
 
@@ -87,8 +87,10 @@
   function bande() {
     const n = prenom.value.trim();
     trace.textContent = n || 'Votre prénom';
-    texte.style.fontSize = '';
-    const l = texte.getComputedTextLength(); if (l > 960) texte.style.fontSize = `${Math.floor(158 * 960 / l)}px`;
+    // Une majuscule accentuée monte plus haut : on lui laisse la place
+    const taille = /[ÀÂÄÇÉÈÊËÎÏÔÖÛÜ]/.test(n) ? 132 : 158;
+    texte.style.fontSize = `${taille}px`;
+    const l = texte.getComputedTextLength(); if (l > 960) texte.style.fontSize = `${Math.floor(taille * 960 / l)}px`;
     $('#dire-nom').textContent = n || 'Marion';
     $('#n-qui').textContent = n ? `${n}, elle vous attend derrière le comptoir.` : 'Elle vous attend derrière le comptoir.';
   }
