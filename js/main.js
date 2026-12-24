@@ -1,0 +1,185 @@
+/* La Fournée de Soual : bande au prénom, heures du four, commande. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  document.documentElement.classList.add('js');
+  const TEL = '05 36 49 22 71'.replace(/ /g, '\u00a0');
+  const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+
+  // --- Heure de Soual et horaires (en minutes), jours de fête compris --------------------
+  const SEMAINE = [[390, 780], [960, 1170]], S = [[[420, 780]], SEMAINE, SEMAINE, [], SEMAINE, SEMAINE, SEMAINE];
+  const ici = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { date: `${p.year}-${p.month}-${p.day}`, min: +p.hour * 60 + +p.minute };
+  };
+  const utc = (d) => new Date(`${d}T12:00:00Z`);
+  const plus = (d, n) => { const x = utc(d); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const jourDe = (d) => utc(d).getUTCDay();
+  const services = (d) => {
+    const mj = d.slice(5);
+    if (mj === '12-25' || mj === '01-01') return [];
+    if ((mj === '12-24' || mj === '12-31') && jourDe(d) !== 3) return [[jourDe(d) ? 390 : 420, 1020]];
+    return S[jourDe(d)];
+  };
+  const lire = (m) => Math.floor(m / 60) + '\u00a0h' + (m % 60 ? '\u00a0' + String(m % 60).padStart(2, '0') : '');
+  const enClair = (d) => utc(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const court = (d) => utc(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(/^./, (c) => c.toUpperCase());
+  const euro = (n) => n.toFixed(2).replace('.', ',') + '\u00a0€';
+  // Une fournée existe si la boutique est ouverte à ce moment-là
+  const fournees = (d) => $$('.grille li').filter((l) => (jourDe(d) || !('semaine' in l.dataset)) && services(d).some(([a, b]) => Math.max(+l.dataset.m, a) < b && +l.dataset.m >= a - 30));
+
+  function etat() {
+    const { date, min } = ici(), auj = services(date), cours = auj.find(([a, b]) => min >= a && min < b);
+    let texte;
+    if (cours) texte = `Ouvert jusqu’à ${lire(cours[1])}`;
+    else {
+      let d = date, s = auj.find(([a]) => a > min), n = 0;
+      while (!s) { d = plus(d, 1); n += 1; [s] = services(d); }
+      texte = `Fermé, ouvre ${n === 0 ? '' : n === 1 ? 'demain ' : JOURS[jourDe(d)] + ' '}à ${lire(s[0])}`;
+    }
+    $('#etat').textContent = texte; $('#etat').className = cours ? 'ouvert' : 'ferme';
+    $('#etat-long').textContent = texte; $('#etat-long').classList.toggle('est-ouvert', !!cours);
+    $$('.horaires div').forEach((l) => l.classList.toggle('auj', +l.dataset.jour === jourDe(date)));
+    for (let i = 0; i < 7; i += 1) {
+      const d = plus(date, i), s = services(d), mj = d.slice(5);
+      if (JSON.stringify(s) === JSON.stringify(S[jourDe(d)])) continue;
+      $(`.horaires [data-jour="${jourDe(d)}"] dd`).textContent = s.length ? `${lire(s[0][0])} à ${lire(s[0][1])}, ce ${+d.slice(8)} décembre` : `fermé ce ${mj === '01-01' ? '1er janvier' : '25 décembre'}`;
+    }
+    // Les heures du four, pour aujourd'hui ou le prochain jour ouvert
+    let d = date, l = fournees(d), suite = l.find((x) => +x.dataset.m > min);
+    if (!suite) { do { d = plus(d, 1); l = fournees(d); } while (!l.length); [suite] = l; }
+    $$('.grille li').forEach((x) => {
+      x.hidden = !l.includes(x); x.classList.toggle('suivante', x === suite);
+      x.classList.toggle('passee', d === date && +x.dataset.m <= min);
+    });
+    const quand = d === date ? 'aujourd’hui' : d === plus(date, 1) ? 'demain' : JOURS[jourDe(d)];
+    $('#prochaine').textContent = `Prochaine fournée ${quand} à ${lire(+suite.dataset.m)}.`;
+  }
+
+  // --- Le gâteau du moment ----------------------------------------------------------------
+  const SAISON = { 11: ['Bûche aux marrons', 'Crème de marron, chocolat noir. Jusqu’au 31 décembre.', 26, 'gluten, lait, œuf, soja'], 0: ['Couronne des rois', 'Brioche, fruits confits et une fève. Tout janvier.', 16, 'gluten, lait, œuf'] };
+  // À trois jours de la fin du mois, on passe déjà au gâteau suivant : il se commande deux jours avant
+  const cle = plus(ici().date, 3).slice(5, 7), mois = SAISON[+cle - 1];
+  if (mois) {
+    const l = $('[data-id=saison]'), [n, d, p, a] = mois;
+    l.dataset.nom = n; l.dataset.prix = p; $('h4', l).textContent = n; $('p', l).textContent = d; $('.alg', l).textContent = `Allergènes\u00a0: ${a}`; $('b', l).textContent = `${p}\u00a0€`;
+    $('.plus', l).setAttribute('aria-label', `Ajouter\u00a0: ${n}`); $('.moins', l).setAttribute('aria-label', `Retirer\u00a0: ${n}`);
+  }
+
+  // --- Panier ------------------------------------------------------------------------------
+  const panier = new Map(), articles = $$('.articles li');
+  const jour = $('#jour'), heure = $('#heure'), nom = $('#nom'), nom0 = $('#prenom0'), form = $('#form');
+  const total = () => articles.reduce((t, l) => t + (panier.get(l) || 0) * l.dataset.prix, 0);
+  function changer(l, n) { const q = Math.min(30, Math.max(0, (panier.get(l) || 0) + n)); if (q) panier.set(l, q); else panier.delete(l); dessiner(); }
+  articles.forEach((l) => {
+    $('.plus', l).addEventListener('click', () => changer(l, 1));
+    $('.moins', l).addEventListener('click', () => { changer(l, -1); if (!panier.has(l)) $('.plus', l).focus(); });
+  });
+  function dessiner() {
+    articles.forEach((l) => {
+      const q = panier.get(l) || 0;
+      l.classList.toggle('pris', q > 0); $('.moins', l).hidden = !q; $('output', l).hidden = !q; $('output', l).textContent = q; $('.plus', l).textContent = q ? '+' : 'Ajouter';
+    });
+    const boite = $('#panier'); boite.textContent = '';
+    const lignes = articles.filter((l) => panier.has(l));
+    if (!lignes.length) {
+      const p = document.createElement('p'); p.textContent = 'Rien pour l’instant. Commencez par la miche, ou choisissez dans les prix.';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bouton'; b.style.cssText = 'background:#112b55;color:#fff;margin-top:14px'; b.textContent = 'Ajouter une miche, 6,20\u00a0€'; b.addEventListener('click', () => changer(articles[0], 1));
+      boite.append(p, b);
+    } else {
+      const ul = document.createElement('ul');
+      lignes.forEach((l) => {
+        const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span'), x = document.createElement('button');
+        a.textContent = `${panier.get(l)} × ${l.dataset.nom}`; b.textContent = euro(panier.get(l) * l.dataset.prix);
+        x.type = 'button'; x.textContent = '−'; x.setAttribute('aria-label', `Retirer un\u00a0: ${l.dataset.nom}`); x.addEventListener('click', () => { changer(l, -1); ($('#panier button') || jour).focus({ preventScroll: true }); });
+        li.append(a, b, x); ul.append(li);
+      });
+      const t = document.createElement('p'); t.className = 'total'; t.innerHTML = '<span>Total</span><span></span>'; t.lastChild.textContent = euro(total());
+      boite.append(ul, t);
+    }
+    $('#resume').value = lignes.map((l) => `${panier.get(l)} × ${l.dataset.nom}`).join(', ');
+    $('#b-com').textContent = lignes.length ? `Commander, ${euro(total())}` : 'Commander';
+    remplirJours();
+  }
+
+  // --- Jours et heures possibles : commande la veille avant 19 h, gâteaux deux jours avant -----
+  function remplirJours() {
+    const { date, min } = ici(), delai = Math.max(1, ...[...panier.keys()].map((l) => +l.dataset.delai)) + (min >= 1140 ? 1 : 0), garde = jour.value;
+    jour.textContent = '';
+    for (let i = delai; i < delai + 24; i += 1) { const d = plus(date, i); if (services(d).length && (!mois || !panier.has($('[data-id=saison]')) || d.slice(5, 7) === cle)) jour.add(new Option(court(d), d)); }
+    if ([...jour.options].some((o) => o.value === garde)) jour.value = garde;
+    remplirHeures();
+  }
+  function remplirHeures() {
+    const garde = heure.value; heure.textContent = '';
+    services(jour.value).forEach(([a, b]) => { for (let m = a; m <= b - 30; m += 30) heure.add(new Option(lire(m), m)); });
+    heure.value = [...heure.options].some((o) => o.value === garde) ? garde : '540';
+    dire();
+  }
+  function dire() {
+    const m = +heure.value, avant = fournees(jour.value).filter((l) => +l.dataset.m <= m).pop();
+    const veille = [...panier.keys()].some((l) => +l.dataset.delai === 2) ? ' Un gâteau se commande deux jours avant.' : '';
+    $('#chaud').textContent = (avant ? `À ${lire(m)}, vous tombez juste après la fournée de ${lire(+avant.dataset.m)}\u00a0: ${$('p', avant).textContent.toLowerCase()}.` : '') + veille;
+    bande();
+  }
+  jour.addEventListener('change', remplirHeures); heure.addEventListener('change', dire);
+
+  // --- La bande ------------------------------------------------------------------------------
+  const texte = $('#sur-bande'), trace = $('textPath', texte);
+  function bande() {
+    const n = nom.value.trim();
+    trace.textContent = n || 'Votre prénom';
+    texte.style.fontSize = '';
+    const l = texte.getComputedTextLength(); if (l > 960) texte.style.fontSize = `${Math.floor(158 * 960 / l)}px`;
+    $('#quand-bande').textContent = n && jour.value ? `${enClair(jour.value)}, ${lire(+heure.value)}` : 'La Fournée de Soual';
+    $('#t-quand').textContent = jour.value ? `${enClair(jour.value)}, ${lire(+heure.value)}`.replace(/^./, (c) => c.toUpperCase()) : '';
+    $('#t-com').textContent = n ? `Pour ${n}` : 'Votre commande';
+  }
+  nom0.addEventListener('input', () => { nom.value = nom0.value; bande(); });
+  nom.addEventListener('input', () => { nom0.value = nom.value; bande(); });
+  $('#signer').addEventListener('submit', (e) => {
+    e.preventDefault(); if (!panier.size) changer(articles[0], 1);
+    $('#commande').scrollIntoView(); jour.focus({ preventScroll: true });
+  });
+  dessiner(); etat(); setInterval(etat, 60000);
+  if (document.fonts) document.fonts.ready.then(bande);
+  $('#alg').addEventListener('change', (e) => $('#prix').classList.toggle('avec-alg', e.target.checked));
+
+  // --- Envoi -----------------------------------------------------------------------------------
+  const REGLES = {
+    nom: (v) => v.trim() ? '' : 'Indiquez un prénom, il sera sur la bande.',
+    telephone: (v) => /^(\+33|0033|0)[1-9]\d{8}$/.test(v.replace(/\(0\)|[\s.\-]/g, '')) ? '' : 'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.'
+  };
+  const champs = [nom, $('#telephone')], retour = $('#retour');
+  function controler(c) {
+    const m = REGLES[c.id](c.value), e = $('#e-' + c.id); e.textContent = m;
+    if (m) { c.setAttribute('aria-invalid', 'true'); c.setAttribute('aria-describedby', e.id); } else { c.removeAttribute('aria-invalid'); c.removeAttribute('aria-describedby'); }
+    return !m;
+  }
+  champs.forEach((c) => c.addEventListener('input', () => { if (c.hasAttribute('aria-invalid')) controler(c); }));
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); retour.textContent = '';
+    const annoncer = (m) => { retour.textContent = m; retour.scrollIntoView({ block: 'center' }); };
+    if (!panier.size) { annoncer('Votre commande est vide. Ajoutez un pain, puis réessayez.'); return; }
+    const faux = champs.filter((c) => !controler(c)); if (faux.length) { faux[0].focus(); return; }
+    const recap = `${nom.value.trim()}, ${enClair(jour.value)} à ${lire(+heure.value)}\u00a0: ${$('#resume').value}, ${euro(total())}.`;
+    if (form.action.includes('VOTRE_ID')) { annoncer(`${recap} Démonstration\u00a0: rien n’a été envoyé. Sur le vrai site, votre commande arriverait directement au fournil.`); return; }
+    const b = $('#envoyer'); b.disabled = true;
+    try {
+      const d = new FormData(form); d.set('heure', lire(+heure.value));
+      const r = await fetch(form.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+      if (!r.ok) throw new Error(r.status);
+      annoncer(`${recap} C’est noté, à bientôt au comptoir.`);
+    } catch (_) { annoncer(`L’envoi n’a pas marché. Appelez-nous au ${TEL}.`); } finally { b.disabled = false; }
+  });
+
+  // --- Menu et barre du téléphone ----------------------------------------------------------------
+  const menu = $('#menu');
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+  if ('IntersectionObserver' in window) {
+    const barre = $('#barre'), vus = new Set(), noter = (l, seuil) => { l.forEach((x) => vus[x.isIntersecting && x.intersectionRatio >= seuil ? 'add' : 'delete'](x.target)); barre.classList.toggle('cachee', vus.size > 0); };
+    new IntersectionObserver((l) => noter(l, .99), { threshold: 1 }).observe($('#signer button'));
+    new IntersectionObserver((l) => noter(l, 0)).observe(form);
+  }
+})();

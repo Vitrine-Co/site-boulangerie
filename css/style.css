@@ -1,0 +1,155 @@
+/* La Fournée de Soual. Bleu, farine et beurre : une miche dans sa bande de papier. */
+@font-face{font-family:"Bagel";src:url(../fonts/bagel-fat-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Schib";src:url(../fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--bleu:#1c4a8f;--nuit:#112b55;--beurre:#ffd34d;--encre:#15233b;--gris:#4d5a70;--trait:#cfd8e6;--titre:"Bagel","Arial Rounded MT Bold",system-ui,sans-serif;--marge:clamp(20px,5vw,76px);scroll-padding-top:84px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.55 "Schib",system-ui,sans-serif;color:var(--encre);background:#fff}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--titre);font-weight:400;text-wrap:balance}
+h2{font-size:clamp(2.1rem,1.4rem + 3vw,3.9rem);line-height:1.02;letter-spacing:-.01em;color:var(--bleu)}
+h3{font-size:1.7rem;line-height:1.1;color:var(--bleu)}
+a{color:inherit}img,svg{display:block;max-width:100%;height:auto}
+section{padding:clamp(52px,8vw,116px) var(--marge)}
+main{overflow-x:clip}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+[hidden]{display:none!important}
+.piege{position:absolute;left:-9999px}
+.saut{position:fixed;left:8px;top:-90px;z-index:20;background:#fff;padding:12px 18px}.saut:focus{top:8px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;background:var(--beurre);color:var(--encre);font:700 1.0625rem/1.2 "Schib",sans-serif;text-decoration:none;border:0;border-radius:10px;cursor:pointer}
+.bouton:hover{background:#ffc21a}
+.lien{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration-thickness:3px;text-decoration-color:var(--beurre);text-underline-offset:5px}
+.aide{color:var(--gris);font-size:1rem}
+input,select{width:100%;min-height:54px;padding:10px 14px;font:inherit;color:var(--encre);background:#fff;border:2px solid #6d7c95;border-radius:10px;scroll-margin-top:130px}
+label{display:block;font-weight:700;margin-bottom:6px}
+
+/* En-tête */
+.tete{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:20px;min-height:68px;padding:6px var(--marge);background:#fff;border-bottom:1px solid var(--trait)}
+.marque{margin-right:auto;font:400 1.3rem/1.1 var(--titre);color:var(--bleu);text-decoration:none;white-space:nowrap;padding:5px 0}
+.marque span{display:block;font:500 1rem/1.4 "Schib",sans-serif;color:var(--gris)}
+#etat.ouvert::before,#etat.ferme::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#1d7a3e}
+#etat.ferme::before{background:#c0392b}
+.nav a{text-decoration:none;padding:12px 9px;white-space:nowrap}.nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--beurre);text-underline-offset:6px}
+.tel{font-weight:700;text-decoration:none;white-space:nowrap;padding:12px 0}
+.b-tete{min-height:46px;padding:8px 20px}
+.menu summary{list-style:none;cursor:pointer;min-height:46px;display:flex;align-items:center;padding:0 15px;font-weight:700;border:2px solid var(--encre);border-radius:10px}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;left:0;right:0;top:100%;background:#fff;padding:6px var(--marge) 16px;box-shadow:0 16px 22px rgb(17 43 85/.2)}
+.menu nav a{display:block;padding:14px 0;text-decoration:none;font-weight:600;border-top:1px solid var(--trait)}.menu nav a:first-child{border:0}
+
+/* Accueil */
+.accueil{background:var(--bleu);color:#fff;padding-block:20px 34px;display:grid;gap:14px}
+h1{font-size:clamp(2rem,9.3vw,3.4rem);line-height:1.02}
+h1 span{display:block;font-size:.62em;color:var(--beurre);margin-bottom:.25em}
+.miche{position:relative;width:min(100%,46svh,520px);margin:0 auto}
+.miche img{width:100%;filter:drop-shadow(0 22px 20px rgb(6 18 42/.55))}
+.miche svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.miche text{text-anchor:middle;fill:var(--nuit)}
+.prenom{font:400 158px var(--titre)}.petit{font:600 46px "Schib",sans-serif}
+.signer{position:relative;z-index:1}#t-quand{font-weight:600;margin-top:6px}
+.signer label{font-size:1.1rem}
+.signer div{display:flex;gap:10px}.signer input{border-color:#fff;min-width:0;flex:1}
+.signer p{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}.signer p a{display:inline-block;padding:9px 0;font-weight:700;text-decoration-color:var(--beurre);text-decoration-thickness:3px;text-underline-offset:5px}
+.accueil :focus-visible,.commande .ticket :focus-visible{outline-color:var(--beurre);box-shadow:0 0 0 3px var(--nuit)}
+
+/* Les fournées, posées sur une grille de four */
+.four{background:var(--beurre)}
+.four h2{color:var(--nuit)}
+.four-tete p{margin-top:12px;font-size:1.15rem;font-weight:600}
+.grille{margin-top:28px;border-top:5px solid var(--nuit)}
+.grille li{display:grid;grid-template-columns:6.4rem 1fr;gap:14px;align-items:center;padding:12px 0;min-height:66px;border-bottom:5px solid var(--nuit)}
+.grille time{font:400 1.65rem/1 var(--titre);white-space:nowrap}
+.grille .passee{opacity:.72}
+.grille .suivante{background:var(--nuit);color:#fff;margin-inline:calc(var(--marge)*-1);padding-inline:var(--marge)}
+.grille .suivante time{color:var(--beurre)}
+
+/* Les prix */
+.prix-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 30px}
+.coche{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;cursor:pointer}
+.coche input{width:24px;min-height:24px;height:24px;accent-color:var(--bleu);margin:0}
+.raccourcis{position:sticky;top:68px;z-index:3;display:flex;gap:22px;background:#fff;margin:4px calc(var(--marge)*-1) 0;padding:0 var(--marge);overflow-x:auto}
+.raccourcis a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-decoration-color:var(--beurre);text-decoration-thickness:3px;text-underline-offset:5px}
+.rayon{margin-top:34px}.rayon h3{scroll-margin-top:62px}.rayon .aide{margin-top:4px}
+.articles{margin-top:12px;border-top:2px solid var(--bleu)}
+.articles li{display:grid;grid-template-columns:1fr auto 100px;gap:4px 12px;align-items:center;padding:10px 0;min-height:68px;border-bottom:1px solid var(--trait)}
+.articles h4{font-size:1.0625rem;font-weight:700;line-height:1.3}.articles p{color:var(--gris);font-size:1rem;line-height:1.4}
+.articles b{white-space:nowrap}
+.articles .alg{display:none}.avec-alg .articles .alg{display:block;color:#8a3b00}
+.pas{display:flex;align-items:center;justify-content:space-between}
+.pas button{min-width:44px;min-height:44px;font:700 1rem/1 "Schib",sans-serif;color:var(--bleu);background:#fff;border:2px solid var(--bleu);border-radius:10px;cursor:pointer;padding:0 8px}
+.pas button:hover{background:#e6eefa}.pas .plus:first-child,.pas .moins[hidden]~.plus{flex:1}
+.pas output{font-weight:800;min-width:16px;text-align:center}
+.pris{background:linear-gradient(90deg,transparent,#fff3c9 12%,#fff3c9 88%,transparent)}
+.deux img{width:calc(100% + var(--marge)*2);max-width:none;margin:30px calc(var(--marge)*-1) 0;height:240px;object-fit:cover}
+html:not(.js) .pas,html:not(.js) .qui,html:not(.js) .signer{display:none}
+
+/* La commande : la bande se déplie en ticket */
+.commande{background:var(--bleu)}
+.commande form{display:grid;max-width:1180px;margin:0 auto}
+.ticket{background:var(--beurre);padding:28px 22px 18px;color:var(--nuit)}
+.ticket h2{color:inherit;font-size:clamp(2rem,1.4rem + 2vw,3rem);overflow-wrap:anywhere}
+.ticket ul{margin-top:16px;border-top:3px solid var(--nuit)}
+.ticket li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;min-height:54px;border-bottom:1px solid rgb(17 43 85/.4);font-weight:600}
+.ticket li button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font:700 1.3rem/1 "Schib",sans-serif;cursor:pointer}
+.total{display:flex;justify-content:space-between;margin-top:12px;font:400 1.6rem/1.3 var(--titre)}
+.ticket .lien{text-decoration-color:var(--nuit)}#panier>p{margin-top:12px}
+.qui{background:#fff;padding:26px 22px 28px}
+.rang{display:grid;gap:16px;margin-top:16px}.rang:first-child{margin-top:0;grid-template-columns:1.45fr 1fr;gap:12px}
+#chaud{margin-top:10px;min-height:3.1em}
+.erreur{color:#a3200f;font-weight:600;font-size:1rem}.erreur:not(:empty){margin-top:5px}
+[aria-invalid]{border-color:#a3200f}
+#envoyer{width:100%;margin:22px 0 12px}.retour:not(:empty){margin-top:14px;padding:14px 16px;background:#e3edfb;font-weight:600}
+
+/* Le fournil */
+.fournil{padding:0;display:grid}
+.fournil img{width:100%;height:320px;object-fit:cover;object-position:60% 60%}
+.fournil>div{padding:44px var(--marge) 54px}.fournil h2+p{margin-top:18px}.fournil p+p{margin-top:12px}
+.fournil dl{margin:22px 0 14px;border-top:2px solid var(--bleu)}.fournil dl div{display:grid;grid-template-columns:5.5rem 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--trait)}dt{font-weight:700}
+
+/* Venir */
+.venir{background:#eaf1fb;display:grid;gap:26px}
+.grand{font:400 1.5rem/1.2 var(--titre);color:var(--bleu)}.grand.est-ouvert{color:#1d6a38}
+.horaires{margin-top:14px}.horaires div{display:grid;grid-template-columns:6.6rem 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #b9c8df}
+.horaires .auj{font-weight:700;background:#fff;margin-inline:-12px;padding-inline:12px}
+.v-plan svg{width:100%;border-radius:10px;margin-bottom:16px}
+.v-plan text{font:700 19px "Schib",sans-serif;fill:var(--nuit)}.v-plan .eau{fill:#2a62ae}.v-plan .rue{font-size:19px;font-weight:600}.v-plan .pp{fill:#fff;font-size:23px}.v-plan .nous{font:400 26px var(--titre)}
+.liens{display:flex;flex-wrap:wrap;gap:0 26px;margin:6px 0}
+
+/* Questions */
+.questions details{border-bottom:1px solid var(--trait)}
+.questions summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:10px 0;font-weight:700;font-size:1.1rem}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"+";font:400 1.7rem/1 var(--titre);color:var(--bleu)}.questions [open] summary::after{content:"−"}
+.questions details p{padding:0 40px 18px 0;max-width:62ch}.q-tete{margin-bottom:20px}.q-tete p{margin-top:14px}
+.pied{background:var(--nuit);color:#fff;padding:36px var(--marge) 110px;display:grid;gap:8px}.pied .marque{color:var(--beurre)}.pied a{display:inline-block;padding:9px 0}
+.simple{padding:44px var(--marge) 90px;max-width:820px}.simple h1{color:var(--bleu)}.simple h2{font-size:1.5rem;margin:28px 0 6px}.simple h1+p{margin:18px 0}
+.barre{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--trait);transition:transform .25s,visibility .25s}
+.barre.cachee{transform:translateY(110%);visibility:hidden}
+.b-appel{display:grid;place-items:center;min-height:50px;padding:0 22px;font-weight:700;text-decoration:none;border:2px solid var(--encre);border-radius:10px}.barre .bouton{min-height:50px;padding-inline:12px}
+
+@media (max-width:999px){.nav,.tel,.b-tete{display:none}}
+@media (max-width:999px) and (max-height:700px){.miche{width:min(100%,38svh)}.accueil{padding-top:14px;gap:10px}h1{font-size:clamp(1.8rem,8.4vw,3rem)}}
+@media (max-width:359px){.articles li{grid-template-columns:1fr 96px}.articles li>b{grid-column:2;grid-row:1}.articles li>div:first-child{grid-row:1/3}.pas{grid-column:2}}
+@media (min-width:640px){.rang{grid-template-columns:1fr 1fr}}
+@media (min-width:800px){
+ .commande form{grid-template-columns:1fr 1.15fr}.ticket,.qui{padding:44px}
+ .fournil{grid-template-columns:1.05fr 1fr}.fournil img{height:100%;min-height:560px}.fournil>div{align-self:center;padding-block:80px;max-width:640px}
+ .venir{grid-template-columns:1fr 1.25fr;gap:34px 70px}.venir h2{grid-column:1/-1}
+}
+@media (min-width:1000px){
+ .menu,.barre{display:none}.pied{padding-bottom:44px;grid-template-columns:auto 1fr auto;gap:40px;align-items:center}
+ .accueil{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-rows:1fr auto auto 1fr;column-gap:56px;min-height:min(780px,calc(100svh - 68px));padding-block:40px}
+ .accueil h1{grid-row:2;font-size:clamp(3rem,4.9vw,5.2rem)}.miche{grid-column:2;grid-row:1/-1;align-self:center;width:min(108%,92svh)}
+ .signer{grid-row:3;max-width:480px;margin-top:16px}
+ .four-tete{display:flex;justify-content:space-between;align-items:end;gap:40px}
+ .grille{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:5px solid var(--nuit)}
+ .grille li{display:block;border:0;padding:22px 18px 30px}.grille li+li{border-left:2px solid var(--nuit)}.grille time{display:block;font-size:2.3rem;margin-bottom:14px}
+ .grille .suivante{margin-inline:0;padding-inline:18px}
+ .raccourcis{position:static;margin-inline:0;padding:0}.rayon h3{scroll-margin-top:10px}
+ .rayon>.articles{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+ .deux{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px}.deux .rayon{margin:0;align-self:center}.deux .articles{display:block}
+ .deux img{width:calc(100% + var(--marge));margin:0 calc(var(--marge)*-1) 0 0;height:100%;min-height:430px}.inverse .rayon{order:2}.inverse img{margin:0 0 0 calc(var(--marge)*-1)}
+ .deux+.rayon{margin-top:64px}
+ .questions{display:grid;grid-template-columns:1fr 1.5fr;gap:70px}.q-tete{position:sticky;top:110px;align-self:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
