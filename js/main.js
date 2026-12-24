@@ -67,6 +67,7 @@
 
   // --- Panier ------------------------------------------------------------------------------
   let suivi = false;
+  let offerte = false;
   const panier = new Map(), articles = $$('.articles li[data-id]');
   const jour = $('#jour'), heure = $('#heure'), nom = $('#nom'), nom0 = $('#prenom0'), form = $('#form');
   const total = () => articles.reduce((t, l) => t + (panier.get(l) || 0) * l.dataset.prix, 0);
@@ -78,7 +79,7 @@
   function dessiner() {
     articles.forEach((l) => {
       const q = panier.get(l) || 0;
-      l.classList.toggle('pris', q > 0); $('.moins', l).hidden = !q; $('output', l).hidden = !q; $('output', l).textContent = q; $('.plus', l).textContent = q ? '+' : 'Ajouter';
+      l.classList.toggle('pris', q > 0); $('.moins', l).hidden = !q; $('output', l).hidden = !q; $('output', l).textContent = q; $('.plus', l).textContent = q ? '+' : 'Ajouter'; $('.plus', l).classList.toggle('vide', !q);
     });
     const boite = $('#panier'); boite.textContent = '';
     const lignes = articles.filter((l) => panier.has(l));
@@ -89,13 +90,15 @@
     } else {
       const ul = document.createElement('ul');
       lignes.forEach((l) => {
-        const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span'), x = document.createElement('button');
+        const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span'), x = document.createElement('button'), y = document.createElement('button');
         a.textContent = `${panier.get(l)} × ${l.dataset.nom}`; b.textContent = euro(panier.get(l) * l.dataset.prix);
         x.type = 'button'; x.textContent = '−'; x.setAttribute('aria-label', `Retirer un\u00a0: ${l.dataset.nom}`); x.addEventListener('click', () => { changer(l, -1); ($('#panier button') || jour).focus({ preventScroll: true }); });
-        li.append(a, b, x); ul.append(li);
+        y.type = 'button'; y.textContent = '+'; y.setAttribute('aria-label', `Ajouter un\u00a0: ${l.dataset.nom}`); y.addEventListener('click', () => { changer(l, 1); const i = articles.filter((z) => panier.has(z)).indexOf(l); $$('#panier li')[i].lastChild.focus({ preventScroll: true }); });
+        li.append(a, b, x, y); ul.append(li);
       });
       const t = document.createElement('p'); t.className = 'total'; t.innerHTML = '<span>Total</span><span></span>'; t.lastChild.textContent = euro(total());
       boite.append(ul, t);
+      if (offerte && panier.has(articles[0])) { const p = document.createElement('p'); p.textContent = 'Nous avons mis la miche. Retirez-la si vous venez pour autre chose.'; boite.append(p); }
     }
     $('#resume').value = lignes.map((l) => `${panier.get(l)} × ${l.dataset.nom}`).join(', ');
     $('#b-com').textContent = lignes.length ? `Commander, ${euro(total())}` : 'Commander';
@@ -143,7 +146,7 @@
   nom0.addEventListener('input', () => { nom.value = nom0.value; bande(); garder(); });
   nom.addEventListener('input', () => { nom0.value = nom.value; bande(); garder(); });
   $('#signer').addEventListener('submit', (e) => {
-    e.preventDefault(); if (!panier.size) changer(articles[0], 1);
+    e.preventDefault(); if (!panier.size) { offerte = true; changer(articles[0], 1); }
     $('#commande').scrollIntoView(); jour.focus({ preventScroll: true });
   });
   // La commande en cours survit à un rechargement, dans cet onglet seulement
