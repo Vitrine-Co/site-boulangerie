@@ -48,8 +48,8 @@
     </figure>
     <form class="signer" id="signer">
       <label for="prenom0">Quel prénom sur la bande ?</label>
-      <div><input id="prenom0" type="text" maxlength="24" autocomplete="given-name" placeholder="Votre prénom"><button class="bouton">Commander</button></div>
-      <p><span>Miche, 6,20 €</span> <a href="#prix">Tous les prix</a> <a href="tel:+33536492271">Appeler</a></p>
+      <div><input id="prenom0" type="text" maxlength="24" autocomplete="given-name" placeholder="Votre prénom"><button class="bouton">Commander la miche, 6,20 €</button></div>
+      <p><a href="#prix">Autre chose</a> <a href="#venir">Horaires</a> <a href="tel:+33536492271">Appeler</a></p>
     </form>
   </section>
 
@@ -81,7 +81,7 @@
         <li data-id="noix" data-nom="Pain aux noix" data-prix="4.10" data-delai="1" data-pret="570"><div><h4>Pain aux noix</h4><p>400 g, des noix à chaque tranche.</p><p class="alg">Allergènes : gluten, fruits à coque</p></div><b>4,10 €</b><div class="pas"><button type="button" class="moins" aria-label="Retirer : Pain aux noix" hidden>−</button><output hidden>0</output><button type="button" class="plus vide" aria-label="Ajouter : Pain aux noix">Ajouter</button></div></li>
       </ul>
     </div>
-    <img src="img/tranches.webp" width="1000" height="750" loading="lazy" alt="Miche au levain tranchée sur une planche en bois">
+    <img src="img/tranches.webp" srcset="img/tranches-700.webp 700w, img/tranches.webp 1000w" sizes="(min-width:1000px) 50vw, 100vw" width="1000" height="750" loading="lazy" alt="Miche au levain tranchée sur une planche en bois">
     </div>
     <div class="deux">
     <div class="rayon">
@@ -133,10 +133,11 @@
         <p class="aide" id="chaud"></p>
         <div class="rang"><div><label for="nom">Prénom sur la bande</label><input id="nom" name="nom" type="text" maxlength="24" autocomplete="given-name"><p class="erreur" id="e-nom"></p></div>
         <div><label for="telephone">Votre téléphone</label><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel"><p class="erreur" id="e-telephone"></p></div></div>
-        <div class="mot"><label for="mot">Une précision ? <span>(facultatif)</span></label><input id="mot" name="mot" type="text" maxlength="140" placeholder="Pain tranché, prénom sur le gâteau…"></div>
+        <div class="mot"><label for="mot">Une précision ? <span>(facultatif)</span></label><input id="mot" name="mot" type="text" maxlength="140" placeholder="Par exemple, pain tranché"></div>
         <button class="bouton" id="envoyer">Envoyer ma commande</button>
         <p class="aide">Vous payez en venant chercher. Votre numéro ne sert qu’à vous prévenir en cas de souci. Démonstration : rien n’est envoyé. <a href="mentions-legales.html">Vos données</a></p>
         <p class="retour" id="retour" role="status"></p>
+        <div id="confirme" tabindex="-1" hidden><h3 id="c-titre">C’est noté</h3><p id="c-texte"></p><button type="button" class="bouton" id="modifier">Modifier la commande</button></div>
       </div>
     </form>
   </section>
@@ -145,7 +146,7 @@
     <h2 id="t-venir">Avenue de Castres, à Soual</h2>
     <div class="v-horaires"><p class="grand" id="etat-long">Fermé le mercredi</p>
       <dl class="horaires"><div data-jour="1"><dt>Lundi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="2"><dt>Mardi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="3"><dt>Mercredi</dt><dd>fermé</dd></div><div data-jour="4"><dt>Jeudi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="5"><dt>Vendredi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="6"><dt>Samedi</dt><dd>6 h 30 à 13 h, 16 h à 19 h 30</dd></div><div data-jour="0"><dt>Dimanche</dt><dd>7 h à 13 h</dd></div></dl>
-      <div class="avis"><h3>Vos avis</h3><p>Sur un vrai site, les avis Google des clients se lisent ici. Cette boulangerie est une démonstration : nous n’en avons inventé aucun.</p></div></div>
+      <div class="avis"><h3>C’est promis</h3><ul><li>Vous payez en venant, pas avant.</li><li>Votre pain est gardé jusqu’à la fermeture.</li><li>S’il manque quelque chose, on vous appelle la veille.</li></ul><p class="aide">Les avis Google des clients viendraient ici. Nous n’en avons inventé aucun.</p></div></div>
     <div class="v-plan">
       <svg viewBox="0 0 640 400" role="img" aria-label="Plan : la boulangerie est avenue de Castres, près de l’église, parking en face">
         <rect width="640" height="400" fill="#dbe7f7"/>
@@ -157,22 +158,29 @@
         <circle cx="405" cy="258" r="25" fill="#ffd34d" stroke="#1c4a8f" stroke-width="6"/><text x="405" y="318" text-anchor="middle" class="nous">La Fournée</text>
       </svg>
       <p><strong>14 avenue de Castres, 81580 Soual.</strong> Parking en face, vingt minutes gratuites. Entrée de plain-pied, porte de 90 cm. À pied, la place des Arcades est à deux minutes. En voiture, Castres est à dix minutes.</p>
-      <p class="liens"><a class="lien" href="tel:+33536492271">05 36 49 22 71</a><a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avenue%20de%20Castres%2C%2081580%20Soual">Itinéraire</a></p>
+      <p class="liens"><a class="lien" href="tel:+33536492271">05 36 49 22 71</a><a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=14%20Avenue%20de%20Castres%2C%2081580%20Soual">Itinéraire</a></p>
       <p class="aide">Plan simplifié : l’adresse exacte est fictive.</p></div>
   </section>
 
-  <section class="fournil" aria-labelledby="t-fournil">
+  <!-- La nuit de la miche : la dernière ligne reprend le prénom et l'heure de la commande -->
+  <section class="nuit" aria-labelledby="t-nuit">
+    <div class="nuit-tete"><h2 id="t-nuit">La nuit de votre miche</h2><p>Vous commandez le soir, elle sort du four le matin. Entre les deux, Julien travaille et Maud ouvre la boutique.</p></div>
     <img src="img/petrin.webp" width="1100" height="880" loading="lazy" alt="Des mains farinées pétrissent une pâte sur le plan de travail">
-    <div><h2 id="t-fournil">Julien pétrit, Maud vous sert</h2>
-      <p>Julien commence à 3 h. Il nourrit le même levain depuis l’ouverture, en 2014. La miche lève toute la nuit : c’est pour ça qu’on la commande la veille.</p>
-      <p>Maud est au comptoir. Au bout d’une semaine, elle sait si vous aimez la baguette bien cuite.</p>
-      <dl><div><dt>Farine</dt><dd>Moulin de la Baysse, à 20 km</dd></div><div><dt>Beurre</dt><dd>AOP Charentes-Poitou</dd></div><div><dt>Œufs</dt><dd>Ferme des Trois Chênes, plein air</dd></div></dl>
-      <p class="aide">Boulangers et fournisseurs d’exemple, photo d’illustration : c’est un site de démonstration.</p></div>
+    <ol>
+      <li><time>19 h</time><p>Maud ferme les commandes et compte les miches.</p></li>
+      <li><time>19 h 30</time><p>Julien mélange la farine, l’eau, le sel et le levain, le même depuis 2014.</p></li>
+      <li><time>3 h</time><p>La pâte a doublé. Il la pèse et la façonne à la main, une par une.</p></li>
+      <li><time>7 h</time><p>Un coup de lame, un peu de farine, et au four pour une heure.</p></li>
+      <li><time>8 h</time><p>Elle sort. Maud écrit votre prénom sur la bande.</p></li>
+      <li class="pour-vous"><time id="n-heure">9 h</time><p id="n-qui">Elle vous attend derrière le comptoir.</p></li>
+    </ol>
+    <dl><div><dt>Farine</dt><dd>Moulin de la Baysse, à 20 km</dd></div><div><dt>Beurre</dt><dd>AOP Charentes-Poitou</dd></div><div><dt>Œufs</dt><dd>Ferme des Trois Chênes, plein air</dd></div></dl>
+    <p class="note">Boulangers et fournisseurs d’exemple, photos d’illustration : c’est un site de démonstration.</p>
   </section>
 
   <section class="questions" id="questions" aria-labelledby="t-q">
     <div class="q-tete"><h2 id="t-q">On nous demande souvent</h2><p>Une autre question ? Maud répond au <a class="lien" href="tel:+33536492271">05 36 49 22 71</a></p></div>
-    <div><details open><summary>Jusqu’à quand puis-je commander ?</summary><p>Jusqu’à 19 h pour le lendemain, et deux jours avant pour un gâteau. Pour aujourd’hui, appelez : Maud vous dit ce qu’il reste.</p></details><details><summary>Quand est-ce que je paie ?</summary><p>En venant chercher la commande. Carte dès 1 €, espèces et titres-restaurant.</p></details><details><summary>Et si j’arrive en retard ?</summary><p>On garde votre commande jusqu’à la fermeture du jour. Au-delà, prévenez-nous.</p></details><details><summary>Avez-vous du pain sans gluten ?</summary><p>Non. Il y a de la farine partout dans le fournil, nous ne pourrions pas vous le garantir. Les allergènes de chaque produit sont dans les prix.</p></details><details><summary>Un gâteau d’anniversaire ?</summary><p>Oui, jusqu’à trente parts, avec un prénom écrit dessus. Appelez une semaine avant.</p></details><details><summary>Comment garder la miche ?</summary><p>Dans un torchon, posée sur la tranche. Le cinquième jour, elle fait de très bonnes tartines grillées.</p></details></div>
+    <div><details open><summary>Jusqu’à quand puis-je commander ?</summary><p>Jusqu’à 19 h pour le lendemain, et deux jours avant pour un gâteau. Pour aujourd’hui, appelez : Maud vous dit ce qu’il reste.</p></details><details><summary>Quand est-ce que je paie ?</summary><p>En venant chercher la commande. Carte dès 1 €, espèces et titres-restaurant.</p></details><details><summary>Et si j’arrive en retard ?</summary><p>On garde votre commande jusqu’à la fermeture du jour. Au-delà, prévenez-nous.</p></details><details><summary>Avez-vous du pain sans gluten ?</summary><p>Non. Il y a de la farine partout dans le fournil, nous ne pourrions pas vous le garantir. Les allergènes de chaque produit sont dans les prix.</p></details><details><summary>Un gâteau d’anniversaire ?</summary><p>Oui, jusqu’à trente parts, à 3,20 € la part, avec un prénom écrit dessus. Appelez une semaine avant.</p></details><details><summary>Comment garder la miche ?</summary><p>Dans un torchon, posée sur la tranche. Le cinquième jour, elle fait de très bonnes tartines grillées.</p></details></div>
   </section>
 </main>
 

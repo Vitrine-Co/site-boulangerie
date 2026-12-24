@@ -67,7 +67,6 @@
 
   // --- Panier ------------------------------------------------------------------------------
   let suivi = false;
-  let offerte = false;
   const panier = new Map(), articles = $$('.articles li[data-id]');
   const jour = $('#jour'), heure = $('#heure'), nom = $('#nom'), nom0 = $('#prenom0'), form = $('#form');
   const total = () => articles.reduce((t, l) => t + (panier.get(l) || 0) * l.dataset.prix, 0);
@@ -98,7 +97,6 @@
       });
       const t = document.createElement('p'); t.className = 'total'; t.innerHTML = '<span>Total</span><span></span>'; t.lastChild.textContent = euro(total());
       boite.append(ul, t);
-      if (offerte && panier.has(articles[0])) { const p = document.createElement('p'); p.textContent = 'Nous avons mis la miche. Retirez-la si vous venez pour autre chose.'; boite.append(p); }
     }
     $('#resume').value = lignes.map((l) => `${panier.get(l)} × ${l.dataset.nom}`).join(', ');
     $('#b-com').textContent = lignes.length ? `Commander, ${euro(total())}` : 'Commander';
@@ -127,7 +125,7 @@
     const veille = [...panier.keys()].some((l) => +l.dataset.delai === 2) ? ' Un gâteau se commande deux jours avant.' : '';
     const tard = [...panier.keys()].sort((x, y) => y.dataset.pret - x.dataset.pret)[0];
     const attente = tard && +tard.dataset.pret > 480 ? `${tard.dataset.nom}\u00a0: prêt à partir de ${lire(+tard.dataset.pret)}.` : '';
-    $('#chaud').textContent = attente ? attente + veille : (avant ? `À ${lire(m)}, vous tombez juste après la fournée de ${lire(+avant.dataset.m)}\u00a0: ${$('p', avant).textContent.toLowerCase()}.` : '') + veille;
+    $('#chaud').textContent = !panier.size ? 'Choisissez d’abord un pain, les heures possibles s’ajustent.' : attente ? attente + veille : (avant ? `À ${lire(m)}, la dernière fournée sera celle de ${lire(+avant.dataset.m)}\u00a0: ${$('p', avant).textContent.toLowerCase()}.` : '') + veille;
     bande(); garder();
   }
   jour.addEventListener('change', remplirHeures); heure.addEventListener('change', dire);
@@ -141,12 +139,15 @@
     const l = texte.getComputedTextLength(); if (l > 960) texte.style.fontSize = `${Math.floor(158 * 960 / l)}px`;
     $('#quand-bande').textContent = n && jour.value ? `${enClair(jour.value)}, ${lire(+heure.value)}` : 'La Fournée de Soual';
     $('#t-quand').textContent = jour.value ? `${enClair(jour.value)}, ${lire(+heure.value)}`.replace(/^./, (c) => c.toUpperCase()) : '';
+    const miche = panier.has(articles[0]);
+    $('#n-heure').textContent = miche ? lire(+heure.value) : '9\u00a0h';
+    $('#n-qui').textContent = n && miche ? `${n}, elle vous attend derrière le comptoir.` : 'Elle vous attend derrière le comptoir.';
     $('#t-com').textContent = n ? `Pour ${n}` : 'Votre commande';
   }
   nom0.addEventListener('input', () => { nom.value = nom0.value; bande(); garder(); });
   nom.addEventListener('input', () => { nom0.value = nom.value; bande(); garder(); });
   $('#signer').addEventListener('submit', (e) => {
-    e.preventDefault(); if (!panier.size) { offerte = true; changer(articles[0], 1); }
+    e.preventDefault(); if (!panier.size) changer(articles[0], 1);
     $('#commande').scrollIntoView(); jour.focus({ preventScroll: true });
   });
   // La commande en cours survit à un rechargement, dans cet onglet seulement
@@ -182,18 +183,22 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); retour.textContent = '';
     const annoncer = (m) => { retour.textContent = m; retour.scrollIntoView({ block: 'center' }); };
-    if (!panier.size) { annoncer('Votre commande est vide. Ajoutez un pain, puis réessayez.'); return; }
+    // Une fois partie, la commande laisse place à sa confirmation
+    const confirmer = (m) => { form.classList.add('partie'); $('#c-titre').textContent = `${nom.value.trim()}, c’est noté`; $('#c-texte').textContent = m; $('#confirme').hidden = false; $('#confirme').focus({ preventScroll: true }); form.scrollIntoView({ block: 'start' }); };
+    if (!panier.size) { annoncer('Votre commande est vide. Ajoutez un pain, puis réessayez.'); $('#panier button').focus(); return; }
     const faux = champs.filter((c) => !controler(c)); if (faux.length) { faux[0].focus(); return; }
-    const recap = `${nom.value.trim()}, ${enClair(jour.value)} à ${lire(+heure.value)}\u00a0: ${$('#resume').value}, ${euro(total())}.`;
-    if (form.action.includes('VOTRE_ID')) { annoncer(`${recap} Démonstration\u00a0: rien n’a été envoyé. Sur le vrai site, votre commande arriverait directement au fournil.`); return; }
+    const recap = `Rendez-vous ${enClair(jour.value)} à ${lire(+heure.value)}, avenue de Castres. Vous paierez ${euro(total())} au comptoir.`;
+    if (form.action.includes('VOTRE_ID')) { confirmer(`${recap} Démonstration\u00a0: rien n’a été envoyé. Sur le vrai site, votre commande arriverait directement au fournil.`); return; }
     const b = $('#envoyer'); b.disabled = true;
     try {
       const d = new FormData(form); d.set('heure', lire(+heure.value));
       const r = await fetch(form.action, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
       if (!r.ok) throw new Error(r.status);
-      annoncer(`${recap} C’est noté, à bientôt au comptoir.`);
+      confirmer(`${recap} Un empêchement\u00a0? Appelez le ${TEL}.`);
     } catch (_) { annoncer(`L’envoi n’a pas marché. Appelez-nous au ${TEL}.`); } finally { b.disabled = false; }
   });
+
+  $('#modifier').addEventListener('click', () => { form.classList.remove('partie'); $('#confirme').hidden = true; jour.focus(); });
 
   // --- Menu et barre du téléphone ----------------------------------------------------------------
   const menu = $('#menu');
